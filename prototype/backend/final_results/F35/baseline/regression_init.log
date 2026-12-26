@@ -1,0 +1,9 @@
+Baseline Commit: 8435aba
+Command: node scripts/test_offline_queue.mjs
+
+PASS: 1. enqueue accepts valid item
+PASS: 2. enqueue deduplicates same client_id
+PASS: 3. enqueue rejects missing client_id
+PASS: 4. flush clears delivered items in order
+PASS: 5. flush retains failed items for retry
+RESULT: 5/5 passed
