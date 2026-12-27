@@ -11,9 +11,10 @@ DEFAULT_DB_PATH = Path(__file__).parent / "qisi.db"
 
 
 @contextmanager
-def get_conn(db_path: Path = DEFAULT_DB_PATH) -> Iterator[sqlite3.Connection]:
+def get_conn(db_path: Optional[Path] = None) -> Iterator[sqlite3.Connection]:
     """Yield a SQLite connection and always close it on exit (prevents Windows WinError 32 & ResourceWarning)."""
-    conn = sqlite3.connect(str(db_path), timeout=10.0)
+    target = db_path if db_path is not None else DEFAULT_DB_PATH
+    conn = sqlite3.connect(str(target), timeout=10.0)
     conn.row_factory = sqlite3.Row
     try:
         yield conn
@@ -21,7 +22,7 @@ def get_conn(db_path: Path = DEFAULT_DB_PATH) -> Iterator[sqlite3.Connection]:
         conn.close()
 
 
-def init_baseline_db(db_path: Path = DEFAULT_DB_PATH) -> None:
+def init_baseline_db(db_path: Optional[Path] = None) -> None:
     with get_conn(db_path) as conn:
         conn.execute(
             "CREATE TABLE IF NOT EXISTS baseline_events ("
@@ -30,7 +31,7 @@ def init_baseline_db(db_path: Path = DEFAULT_DB_PATH) -> None:
         conn.commit()
 
 
-def init_feynman_db(db_path: Path = DEFAULT_DB_PATH) -> None:
+def init_feynman_db(db_path: Optional[Path] = None) -> None:
     """Create isolated F35 tables without modifying any baseline table."""
     with get_conn(db_path) as conn:
         conn.execute(
@@ -74,7 +75,7 @@ def create_feynman_session(
     node_id: str,
     history: List[Dict[str, Any]],
     now_iso: str,
-    db_path: Path = DEFAULT_DB_PATH,
+    db_path: Optional[Path] = None,
 ) -> None:
     with get_conn(db_path) as conn:
         conn.execute(
@@ -98,7 +99,7 @@ def create_feynman_session(
 
 
 def get_feynman_session(
-    session_id: str, db_path: Path = DEFAULT_DB_PATH
+    session_id: str, db_path: Optional[Path] = None
 ) -> Optional[Dict[str, Any]]:
     with get_conn(db_path) as conn:
         row = conn.execute(
@@ -122,7 +123,7 @@ def update_feynman_session(
     total_score: int,
     fallback_used: bool,
     updated_at: str,
-    db_path: Path = DEFAULT_DB_PATH,
+    db_path: Optional[Path] = None,
 ) -> None:
     with get_conn(db_path) as conn:
         conn.execute(
@@ -147,7 +148,7 @@ def update_feynman_session(
 
 
 def get_feynman_progress(
-    learner_id: str, db_path: Path = DEFAULT_DB_PATH
+    learner_id: str, db_path: Optional[Path] = None
 ) -> Dict[str, Any]:
     with get_conn(db_path) as conn:
         row = conn.execute(
@@ -185,7 +186,7 @@ def save_feynman_progress(
     last_checkin_date: Optional[str],
     daily_completed_count: int,
     unlocked_badges: List[str],
-    db_path: Path = DEFAULT_DB_PATH,
+    db_path: Optional[Path] = None,
 ) -> None:
     with get_conn(db_path) as conn:
         conn.execute(
