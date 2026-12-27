@@ -3,16 +3,22 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterator, List, Optional
 
 DEFAULT_DB_PATH = Path(__file__).parent / "qisi.db"
 
 
-def get_conn(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
+@contextmanager
+def get_conn(db_path: Path = DEFAULT_DB_PATH) -> Iterator[sqlite3.Connection]:
+    """Yield a SQLite connection and always close it on exit (prevents Windows WinError 32 & ResourceWarning)."""
     conn = sqlite3.connect(str(db_path), timeout=10.0)
     conn.row_factory = sqlite3.Row
-    return conn
+    try:
+        yield conn
+    finally:
+        conn.close()
 
 
 def init_baseline_db(db_path: Path = DEFAULT_DB_PATH) -> None:
