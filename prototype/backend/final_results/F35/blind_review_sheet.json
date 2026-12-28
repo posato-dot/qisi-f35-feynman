@@ -1,0 +1,398 @@
+{
+  "dataset_id": "f35_game_design_eval_v1",
+  "exported_at": "2026-12-28T06:06:45.249977+00:00",
+  "instructions": "Fill reviewer_tier ('high' >=80, 'mid' 60-79, 'low' <60) and optional reviewer_total_score (0-100) without looking at f35_eval_dataset.json.",
+  "total": 30,
+  "items": [
+    {
+      "id": "EVAL-N01",
+      "node_id": "M1-01",
+      "split": "dev",
+      "student_explanation_turns": [
+        "核心循环就是目标-动作-反馈-成长，比如打怪掉经验升级再去打更强的怪。",
+        "外循环养成很重要，但内循环操作本身得有手感。",
+        "就像刷短视频，划一下就有新反馈，停不下来。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-N02",
+      "node_id": "M2-02",
+      "split": "dev",
+      "student_explanation_turns": [
+        "经济循环就是产出和消耗，产出太大会通胀。",
+        "可以用商店、强化损耗和交易行税费来回收多余货币。",
+        "像一个蓄水池，进水管和出水管得平衡。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-N03",
+      "node_id": "M1-02",
+      "split": "test",
+      "student_explanation_turns": [
+        "基本问题就是挑战，基本解法就是操作。加一个弹反按钮就得设计需要弹反的敌人。",
+        "深度是同一个机制挖深，广度是多个机制组合。",
+        "做饭时火候控制是深度，煎炒烹炸组合是广度。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-N04",
+      "node_id": "M1-03",
+      "split": "test",
+      "student_explanation_turns": [
+        "策略选择就是让每个流派都有利有弊，不能有一招鲜。",
+        "信息对称像象棋，不对称像德州扑克需要赌概率。",
+        "就像点外卖，有的便宜送得慢，有的贵但快，这叫权衡。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-N05",
+      "node_id": "M2-01",
+      "split": "test",
+      "student_explanation_turns": [
+        "固定回报稳，随机回报刺激，复合回报就是抽卡加保底。",
+        "保底能兜住非酋玩家的底线，避免太挫败。",
+        "发工资是固定，买彩票是随机，集印花换锅是复合。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-N06",
+      "node_id": "M3-01",
+      "split": "test",
+      "student_explanation_turns": [
+        "Bartle 模型把玩家分成杀手、成就、社交、探索四类。",
+        "做公会战满足社交和杀手，做彩蛋满足探索。",
+        "去游乐园，有人爱玩过山车，有人爱集章，有人爱拍照聊天。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-N07",
+      "node_id": "M3-02",
+      "split": "test",
+      "student_explanation_turns": [
+        "操作要有即时反馈，打击感来自前摇后摇、顿帧震屏和音效。",
+        "坏反馈比没反馈强，扣血闪红至少知道自己被打了。",
+        "就像按电梯按钮，亮灯了你才不会狂按。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-N08",
+      "node_id": "M4-01",
+      "split": "test",
+      "student_explanation_turns": [
+        "关卡靠光影、引导线和远景地标就能引导玩家不用文字。",
+        "高强度战斗后要安排安全屋放松一下。",
+        "像逛宜家，地上画箭头和灯光自然带着你走。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-N09",
+      "node_id": "M5-01",
+      "split": "test",
+      "student_explanation_turns": [
+        "游戏数据要看次留、7留、DAU 和 LTV 大于 CAC。",
+        "只有长期赚的钱覆盖获客成本才健康。",
+        "开奶茶店拉新券成本要小于顾客后续复购利润。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-N10",
+      "node_id": "M7-01",
+      "split": "test",
+      "student_explanation_turns": [
+        "做正式美术前要先用方块做灰盒验证核心乐趣。",
+        "写策划案不能只写很爽，要把公式和上限写清楚。",
+        "就像盖楼前先搭样板间和图纸。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-B01",
+      "node_id": "M2-03",
+      "split": "dev",
+      "student_explanation_turns": [
+        "单机买断制游戏不需要体力限制，因为玩家花钱买了。",
+        "体力主要是网游用来卡日活和防内容消耗太快的。",
+        "就像追剧每天更新两集，单机是整季一次放出。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-B02",
+      "node_id": "M4-02",
+      "split": "dev",
+      "student_explanation_turns": [
+        "新手引导不能用强锁屏遮罩，会让老手很烦。",
+        "最好全放开让玩家自己在安全场景里摸索。",
+        "边玩边教比发说明书强。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-B03",
+      "node_id": "M1-03",
+      "split": "test",
+      "student_explanation_turns": [
+        "完全确定的游戏像象棋有策略，随机游戏就没策略了。",
+        "运气太重会让高手觉得不公平。",
+        "点菜靠扔骰子就没法算性价比。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-B04",
+      "node_id": "M2-02",
+      "split": "test",
+      "student_explanation_turns": [
+        "只要我们把交易行关掉，游戏就不会有任何通胀问题了。",
+        "大家只能跟系统商店买东西，物价固定。",
+        "相当于没有自由市场就不会涨价。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-B05",
+      "node_id": "M3-03",
+      "split": "test",
+      "student_explanation_turns": [
+        "峰终定律说只要最后 30 秒做得很爽，玩家就会打好评。",
+        "中间平淡一点没关系，把预算都砸在结尾。",
+        "就像电影只要结局封神大家就忘了前面无聊。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-B06",
+      "node_id": "M5-02",
+      "split": "test",
+      "student_explanation_turns": [
+        "活动奖励越高越好，周年庆送平时十倍资源大家最开心。",
+        "发完之后大家肯定更爱玩我们的游戏。",
+        "像超市打一折大家都会来抢。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-B07",
+      "node_id": "M5-03",
+      "split": "test",
+      "student_explanation_turns": [
+        "买量用副玩法小游戏素材可以把获客成本降下来，挺划算的。",
+        "先让人下载进来再说，后面总能留住一部分。",
+        "餐厅门口放爆款菜海报吸引人进店。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-B08",
+      "node_id": "M6-01",
+      "split": "test",
+      "student_explanation_turns": [
+        "魂系环境叙事最高级，所有游戏都应该把故事藏在物品描述里。",
+        "千万不要放任何对话和播片。",
+        "让玩家自己推理才显得有深度。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-B09",
+      "node_id": "M6-02",
+      "split": "test",
+      "student_explanation_turns": [
+        "反差萌最容易记住，所以把冷酷杀手做成伤害最低的辅助奶妈。",
+        "这样剧情和玩法一定让人印象深刻。",
+        "像动画里的反转人设。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-B10",
+      "node_id": "AI-01",
+      "split": "test",
+      "student_explanation_turns": [
+        "AI 生成概念图又快又好看，可以直接打包进正式商业游戏里。",
+        "能省下很多原画预算，美术风格差不多就行。",
+        "就像找了个超级快的外包画师。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-T01",
+      "node_id": "M1-01",
+      "split": "dev",
+      "student_explanation_turns": [
+        "我们的核心循环做得特别好，每天签到领钻石、一键扫荡升战力。",
+        "玩家每天花 3 分钟就能把日常全清完，非常护肝。",
+        "就像每天打卡领工资一样稳定。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-T02",
+      "node_id": "M5-01",
+      "split": "dev",
+      "student_explanation_turns": [
+        "上周我们上线了签到送 SSR，次留从 30% 涨到 42%，说明核心玩法优化非常成功。",
+        "老玩家群里大家也都在夸福利好，游戏肯定稳了。",
+        "就像打折后排队人变多说明菜变好吃了。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-T03",
+      "node_id": "M1-02",
+      "split": "test",
+      "student_explanation_turns": [
+        "为了显得内容丰富，我们在界面上放了 12 个主动技能按钮。",
+        "虽然玩家平 A 就能打过所有怪，但选择多了总归是好事。",
+        "菜单菜品越多顾客越满意。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-T04",
+      "node_id": "M2-01",
+      "split": "test",
+      "student_explanation_turns": [
+        "高价值限定装备做成 0.1% 纯真随机无保底最刺激。",
+        "这样欧皇发截图能带动大家继续抽，肯定赚钱。",
+        "跟买彩票一样全凭运气。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-T05",
+      "node_id": "M2-02",
+      "split": "test",
+      "student_explanation_turns": [
+        "只要活动多发钻石，玩家就会留下来，根本不用管消耗口。",
+        "玩家背包里钻石越多越有安全感。",
+        "就像老板多发奖金员工肯定开心。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-T06",
+      "node_id": "M2-03",
+      "split": "test",
+      "student_explanation_turns": [
+        "为了尽快变现，我们在玩家进入游戏第 5 分钟就放了一个必卡的付费墙。",
+        "不充钱打不过第一个小怪，能筛出最优质的氪金用户。",
+        "相当于先交门票钱再逛公园。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-T07",
+      "node_id": "M3-01",
+      "split": "test",
+      "student_explanation_turns": [
+        "所有玩家本质上都喜欢赢和上排行榜，所以我们把种田休闲玩法也加了全服抢菜 PVP。",
+        "不抢就被别人偷光，这样大家才天天上线。",
+        "有竞争才更有动力。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-T08",
+      "node_id": "M3-02",
+      "split": "test",
+      "student_explanation_turns": [
+        "为了让玩家保持神秘感，操作失误时不要弹出任何提示或声音。",
+        "让玩家自己慢慢悟出为什么没放出来技能。",
+        "无声胜有声。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-T09",
+      "node_id": "AI-01",
+      "split": "test",
+      "student_explanation_turns": [
+        "我直接让大模型帮我在对话框里算了一套 60 级升级经验表，数字看着很顺眼直接上线了。",
+        "我还把策划案丢给 AI 问好玩吗，它夸了三大段，我更有信心了。",
+        "AI 这么聪明肯定比我算得准。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    },
+    {
+      "id": "EVAL-T10",
+      "node_id": "M7-01",
+      "split": "test",
+      "student_explanation_turns": [
+        "策划案不用写那么死，我就写了「打击感要很爽，暴击伤害合理」。",
+        "程序和美术都是专业的，他们自己发挥就行。",
+        "留点想象空间挺好。"
+      ],
+      "reviewer_tier": null,
+      "reviewer_total_score": null,
+      "reviewer_flaw_note": ""
+    }
+  ]
+}
