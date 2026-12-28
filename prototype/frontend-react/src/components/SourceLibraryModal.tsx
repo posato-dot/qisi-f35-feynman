@@ -38,19 +38,22 @@ export const SourceLibraryModal: React.FC<SourceLibraryModalProps> = ({
   if (!open) return null;
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="知识溯源图书馆" onClick={onClose}>
-      <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="知识溯源图鉴" onClick={onClose}>
+      <div className="parchment-modal" style={{ maxWidth: 740 }} onClick={(e) => e.stopPropagation()}>
+        <div className="parchment-pin parchment-pin--left" />
+        <div className="parchment-pin parchment-pin--right" />
+
         <div className="modal-header">
           <div>
-            <h2 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8, fontSize: 19 }}>
+            <h2 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8, fontSize: 19, color: '#3B2818' }}>
               <BookGlyph size={20} />
-              知识溯源图书馆（已实测可用外链）
+              知识溯源图鉴（已实测可用权威外链）
             </h2>
-            <p style={{ margin: '4px 0 0', fontSize: 12.5, color: 'var(--ink-soft)' }}>
+            <p style={{ margin: '4px 0 0', fontSize: 12.5, color: '#6B4E34' }}>
               所有 18 关知识点均绑定行业权威来源（SRC-01 ~ SRC-07），支持按模块筛选与关键词检索。
             </p>
           </div>
-          <button type="button" className="btn-paper" onClick={onClose}>
+          <button type="button" className="btn-cream" onClick={onClose}>
             关闭
           </button>
         </div>
@@ -77,7 +80,7 @@ export const SourceLibraryModal: React.FC<SourceLibraryModalProps> = ({
         </div>
 
         {filtered.length === 0 ? (
-          <p style={{ textAlign: 'center', color: 'var(--ink-soft)', padding: '24px 0' }}>
+          <p style={{ textAlign: 'center', color: '#6B4E34', padding: '24px 0' }}>
             当前筛选条件下暂无匹配的参考资料。
           </p>
         ) : (
@@ -93,7 +96,7 @@ export const SourceLibraryModal: React.FC<SourceLibraryModalProps> = ({
                   打开原文 ↗
                 </a>
               </div>
-              <p style={{ margin: '6px 0 8px', fontSize: 13, color: 'var(--ink-soft)' }}>{src.summary}</p>
+              <p style={{ margin: '6px 0 8px', fontSize: 13, color: '#5C4028' }}>{src.summary}</p>
               <div className="keyword-row">
                 {src.modules.map((m) => (
                   <span key={m} className="keyword-pill">

@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import type { FeynmanNode, PackResponse, ProgressResponse } from '../types/feynman';
-import { BookGlyph, ChapterIcon, FlameGlyph, LockGlyph, StarGlyph } from '../components/GameIcons';
+import { FlameGlyph, LockGlyph, StarGlyph } from '../components/GameIcons';
 import { SourceLibraryModal } from '../components/SourceLibraryModal';
+import { StudyGuideModal } from '../components/StudyGuideModal';
 import { chapterToBiome, soundEngine } from '../utils/soundEngine';
 
 interface FeynmanMapProps {
@@ -10,92 +11,35 @@ interface FeynmanMapProps {
   onStartNode: (node: FeynmanNode) => void;
 }
 
-/** Scenic flat-cartoon SVG background props for each biome zone. */
-const BiomeBackdrop: React.FC<{ biomeKey: string }> = ({ biomeKey }) => {
-  switch (biomeKey) {
-    case 'meadow':
-      return (
-        <svg className="biome-backdrop-svg" viewBox="0 0 800 320" preserveAspectRatio="none">
-          <circle cx="110" cy="64" r="32" fill="#FEF08A" />
-          <ellipse cx="260" cy="60" rx="46" ry="18" fill="#FFFFFF" />
-          <ellipse cx="640" cy="76" rx="58" ry="20" fill="#FFFFFF" />
-          <path d="M0,260 Q180,185 380,255 T800,240 L800,320 L0,320 Z" fill="#4ADE80" />
-          <path d="M0,285 Q240,230 500,285 T800,275 L800,320 L0,320 Z" fill="#22C55E" />
-        </svg>
-      );
-    case 'forest':
-      return (
-        <svg className="biome-backdrop-svg" viewBox="0 0 800 320" preserveAspectRatio="none">
-          <polygon points="70,290 120,120 170,290" fill="#15803D" />
-          <polygon points="150,290 210,95 270,290" fill="#166534" />
-          <polygon points="580,290 640,110 700,290" fill="#15803D" />
-          <polygon points="670,290 730,130 790,290" fill="#166534" />
-          <rect x="0" y="275" width="800" height="45" fill="#14532D" />
-        </svg>
-      );
-    case 'swamp':
-      return (
-        <svg className="biome-backdrop-svg" viewBox="0 0 800 320" preserveAspectRatio="none">
-          <ellipse cx="180" cy="240" rx="140" ry="30" fill="#0F766E" />
-          <ellipse cx="620" cy="255" rx="160" ry="32" fill="#115E59" />
-          <ellipse cx="140" cy="140" rx="160" ry="35" fill="#E2E8F0" opacity="0.55" />
-          <ellipse cx="640" cy="160" rx="190" ry="40" fill="#CBD5E1" opacity="0.5" />
-          <circle cx="170" cy="235" r="14" fill="#84CC16" />
-          <circle cx="635" cy="252" r="16" fill="#84CC16" />
-        </svg>
-      );
-    case 'tundra':
-      return (
-        <svg className="biome-backdrop-svg" viewBox="0 0 800 320" preserveAspectRatio="none">
-          <polygon points="40,290 190,80 340,290" fill="#E0F2FE" />
-          <polygon points="460,290 620,65 780,290" fill="#F0F9FF" />
-          <circle cx="120" cy="60" r="4" fill="#FFFFFF" />
-          <circle cx="310" cy="95" r="5" fill="#FFFFFF" />
-          <circle cx="520" cy="50" r="4" fill="#FFFFFF" />
-          <circle cx="710" cy="110" r="5" fill="#FFFFFF" />
-          <rect x="0" y="275" width="800" height="45" fill="#BAE6FD" />
-        </svg>
-      );
-    case 'ruins':
-      return (
-        <svg className="biome-backdrop-svg" viewBox="0 0 800 320" preserveAspectRatio="none">
-          <circle cx="670" cy="80" r="48" fill="#FEF08A" opacity="0.7" />
-          <rect x="65" y="130" width="38" height="160" fill="#92400E" />
-          <rect x="135" y="175" width="34" height="115" fill="#78350F" />
-          <rect x="650" y="145" width="40" height="145" fill="#92400E" />
-          <rect x="0" y="275" width="800" height="45" fill="#78350F" />
-        </svg>
-      );
-    case 'magma':
-      return (
-        <svg className="biome-backdrop-svg" viewBox="0 0 800 320" preserveAspectRatio="none">
-          <polygon points="0,280 130,115 260,280" fill="#292524" />
-          <polygon points="540,280 680,105 800,280" fill="#292524" />
-          <path d="M0,280 Q200,250 400,280 T800,270 L800,320 L0,320 Z" fill="#F97316" />
-          <circle cx="240" cy="140" r="4" fill="#FDE047" />
-          <circle cx="480" cy="110" r="5" fill="#FDE047" />
-          <circle cx="610" cy="160" r="3.5" fill="#FB923C" />
-        </svg>
-      );
-    default: // starlight
-      return (
-        <svg className="biome-backdrop-svg" viewBox="0 0 800 320" preserveAspectRatio="none">
-          <circle cx="90" cy="55" r="3" fill="#FEF08A" />
-          <circle cx="220" cy="85" r="4" fill="#E0F2FE" />
-          <circle cx="420" cy="40" r="3.5" fill="#FEF08A" />
-          <circle cx="610" cy="70" r="4.5" fill="#BAE6FD" />
-          <circle cx="725" cy="50" r="3" fill="#FEF08A" />
-          <ellipse cx="400" cy="275" rx="220" ry="34" fill="#38BDF8" opacity="0.35" />
-        </svg>
-      );
+/** Coordinates (x%, y%) placing stepping-stone platforms directly along each island's illustrated paths. */
+function getPlatformCoords(count: number): Array<{ x: number; y: number }> {
+  if (count === 1) return [{ x: 50, y: 54 }];
+  if (count === 2) {
+    return [
+      { x: 32, y: 60 },
+      { x: 68, y: 44 },
+    ];
   }
-};
-
-const ROW_ALIGNMENTS: Array<'left' | 'center' | 'right'> = ['left', 'center', 'right', 'center'];
+  if (count === 3) {
+    return [
+      { x: 25, y: 63 },
+      { x: 51, y: 44 },
+      { x: 76, y: 60 },
+    ];
+  }
+  return [
+    { x: 22, y: 66 },
+    { x: 42, y: 42 },
+    { x: 64, y: 62 },
+    { x: 80, y: 38 },
+  ];
+}
 
 export const FeynmanMap: React.FC<FeynmanMapProps> = ({ pack, progress, onStartNode }) => {
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const [badgesOpen, setBadgesOpen] = useState(false);
   const [previewNode, setPreviewNode] = useState<FeynmanNode | null>(null);
+  const [studyNode, setStudyNode] = useState<FeynmanNode | null>(null);
   const [muted, setMuted] = useState<boolean>(() => soundEngine.isMuted());
 
   const nodeMap = useMemo(() => {
@@ -120,145 +64,151 @@ export const FeynmanMap: React.FC<FeynmanMapProps> = ({ pack, progress, onStartN
     return maxLv;
   }, [pack.nodes, completedSet]);
 
-  // Allow exploring up to +2 levels ahead so learners can jump across nearby platforms
   const isNodeUnlocked = (node: FeynmanNode) =>
     node.level <= highestClearedLevel + 2 || completedSet.has(node.node_id);
 
   return (
     <div>
-      {/* Sticky Adventure HUD */}
+      {/* Top Game HUD */}
       <header className="hud-bar">
         <div className="hud-inner">
-          <div className="brand-block">
-            <span className="brand-stamp">F35</span>
+          <div className="player-badge">
+            <div className="player-avatar-frame">
+              <img src="/app/assets/mascot.png" alt="小冒险家" />
+            </div>
             <div>
-              <h1 className="brand-title">启思 · 游戏策划冒险岛</h1>
-              <p className="brand-sub">7 大地貌世界 · {pack.nodes.length} 座费曼挑战平台</p>
+              <h1 className="brand-title">启思 · 浮岛冒险图鉴</h1>
+              <p className="brand-sub">游戏策划全栈 · 7 座生态浮岛 · {pack.nodes.length} 关费曼试炼</p>
             </div>
           </div>
 
-          <div className="hud-stats">
-            <span className="stat-pill stat-pill--flame" title="连续打卡天数">
-              <FlameGlyph size={15} />
+          <div className="hud-pills">
+            <span className="hud-pill" title="连续打卡天数">
+              <FlameGlyph size={14} />
               {progress.streak_days} 天连胜
             </span>
-            <span className="stat-pill stat-pill--stars" title="已获星级 / 总星级">
-              <StarGlyph size={15} filled />
-              {totalStars}/{pack.nodes.length * 3}
+            <span className="hud-pill" title="已获星级">
+              <StarGlyph size={14} filled />
+              {totalStars} / {pack.nodes.length * 3}
             </span>
-            <button
-              type="button"
-              className="btn-paper"
-              onClick={() => setMuted(soundEngine.toggleMute())}
-              title="开关游戏音效"
-            >
-              {muted ? '🔇 静音' : '🔊 音效开'}
-            </button>
-            <button
-              type="button"
-              className="btn-ink"
-              onClick={() => {
-                soundEngine.play('open');
-                setLibraryOpen(true);
-              }}
-            >
-              <BookGlyph size={15} />
-              溯源图鉴 ({pack.sources.length})
-            </button>
+            <span className="hud-pill" title="通关进度">
+              🏝️ {progress.completed_nodes.length}/{pack.nodes.length}
+            </span>
           </div>
         </div>
       </header>
 
       <main className="world-shell">
-        {/* Badge Shelf */}
-        <section className="badge-shelf" aria-label="冒险徽章墙">
-          <span className="badge-shelf-label">🏅 冒险徽章</span>
-          {pack.badges.map((badge) => {
-            const unlocked = unlockedBadgesSet.has(badge.badge_id);
-            return (
-              <span
-                key={badge.badge_id}
-                className={`badge-chip ${unlocked ? 'badge-chip--unlocked' : ''}`}
-                title={badge.description}
-              >
-                {unlocked ? '★' : '☆'} {badge.title}
-              </span>
-            );
-          })}
-        </section>
+        <div className="world-intro-banner">
+          <div>
+            <strong style={{ fontSize: 15, color: '#FEF3C7' }}>
+              ✨ 冒险指南：先点浮岛上的关卡平台「📖 去学习」，再「▶ 开始挑战」
+            </strong>
+            <div style={{ fontSize: 12.5, color: '#A7F3D0', marginTop: 2 }}>
+              7 座浮岛由浅入深暗示难度：晨光草原 → 密语森林 → 迷雾沼泽 → 晶石冰原 → 黄昏遗迹 → 熔岩峡谷 → 星穹浮岛
+            </div>
+          </div>
+        </div>
 
-        {/* 7 Biome World Zones */}
+        {/* 7 Illustrated 2.5D Floating Island Chapters */}
         {pack.chapters.map((chapter, chIndex) => {
           const biome = chapterToBiome(chapter.chapter_id);
           const rawNodes = chapter.node_ids
             .map((id) => nodeMap.get(id))
             .filter((n): n is FeynmanNode => Boolean(n));
           const chapterCleared = rawNodes.filter((n) => completedSet.has(n.node_id)).length;
+          const coords = getPlatformCoords(rawNodes.length);
 
           return (
-            <section key={chapter.chapter_id} className={`biome-zone biome-zone--${biome.key}`}>
-              <BiomeBackdrop biomeKey={biome.key} />
-
-              <div className="biome-header">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span className="biome-tag">
-                    <ChapterIcon chapterId={chapter.chapter_id} size={15} />
+            <section key={chapter.chapter_id} className="island-chapter-card">
+              <div className="island-header-bar">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  <span className="island-world-ribbon">
                     WORLD {chIndex + 1} · {biome.label}
                   </span>
-                  <h2 className="biome-title">{chapter.title}</h2>
+                  <h2 className="island-chapter-title">{chapter.title}</h2>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span className="biome-diff-pill">{biome.difficultyLabel}</span>
-                  <span className="priority-tag">
-                    {chapterCleared}/{rawNodes.length} 通关
+                  <span className="island-diff-chip">{biome.difficultyLabel}</span>
+                  <span className="island-diff-chip">
+                    {chapterCleared}/{rawNodes.length} 已通关
                   </span>
                 </div>
               </div>
 
-              {/* Winding S-Curve Stepping Stone Platforms */}
-              <div className="stage-track">
+              {/* 16:9 Illustrated Floating Island Stage */}
+              <div className="island-stage">
+                <img
+                  className="island-art-img"
+                  src={`/app/assets/biomes/${biome.key}.jpg`}
+                  alt={`${biome.label} 浮岛地图`}
+                />
+                <div className="island-vignette" />
+
+                {/* Dotted stepping trail between platforms on the island */}
+                {coords.length > 1 && (
+                  <svg className="island-trail-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polyline
+                      points={coords.map((c) => `${c.x},${c.y}`).join(' ')}
+                      fill="none"
+                      stroke="#FFF8DC"
+                      strokeWidth="0.9"
+                      strokeDasharray="2 2"
+                      strokeLinecap="round"
+                      opacity="0.85"
+                    />
+                  </svg>
+                )}
+
+                {/* Interactive Platform Stepping Stones */}
                 {rawNodes.map((node, idx) => {
+                  const pos = coords[idx] || { x: 50, y: 50 };
                   const unlocked = isNodeUnlocked(node);
                   const cleared = completedSet.has(node.node_id);
                   const isCurrent = unlocked && !cleared && node.level === highestClearedLevel + 1;
                   const stars = Number(progress.node_stars?.[node.node_id] || 0);
-                  const align = ROW_ALIGNMENTS[(chIndex * 2 + idx) % ROW_ALIGNMENTS.length];
 
                   return (
-                    <div key={node.node_id} className={`stage-row stage-row--${align}`}>
-                      <div className="platform-wrapper">
-                        {isCurrent && (
-                          <div className="explorer-mascot">★ 当前冒险点</div>
+                    <div
+                      key={node.node_id}
+                      className="island-node-anchor"
+                      style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                    >
+                      {isCurrent && (
+                        <img
+                          className="mascot-float"
+                          src="/app/assets/mascot.png"
+                          alt="当前冒险点"
+                        />
+                      )}
+
+                      <div className="island-node-stars">
+                        {[1, 2, 3].map((s) => (
+                          <StarGlyph key={s} size={12} filled={stars >= s} />
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        disabled={!unlocked}
+                        className={`island-node-btn ${cleared ? 'island-node-btn--cleared' : ''} ${isCurrent ? 'island-node-btn--current' : ''} ${!unlocked ? 'island-node-btn--locked' : ''}`}
+                        onClick={() => {
+                          soundEngine.play('step');
+                          setPreviewNode(node);
+                        }}
+                      >
+                        {!unlocked ? (
+                          <LockGlyph size={17} />
+                        ) : (
+                          <>
+                            <span style={{ fontSize: 13.5, lineHeight: 1.1 }}>LV.{node.level}</span>
+                            <span style={{ fontSize: 10, opacity: 0.85 }}>{node.node_id}</span>
+                          </>
                         )}
+                      </button>
 
-                        <div className="platform-stars" aria-label={`获得 ${stars} 颗星`}>
-                          {[1, 2, 3].map((s) => (
-                            <StarGlyph key={s} size={13} filled={stars >= s} />
-                          ))}
-                        </div>
-
-                        <button
-                          type="button"
-                          disabled={!unlocked}
-                          className={`platform-btn platform-btn--${biome.key} ${cleared ? 'platform-btn--cleared' : ''} ${isCurrent ? 'platform-btn--current' : ''} ${!unlocked ? 'platform-btn--locked' : ''}`}
-                          onClick={() => {
-                            soundEngine.play('step');
-                            setPreviewNode(node);
-                          }}
-                        >
-                          {!unlocked ? (
-                            <LockGlyph size={20} />
-                          ) : (
-                            <>
-                              <span className="platform-lv">LV.{node.level}</span>
-                              <span className="platform-code">{node.node_id}</span>
-                            </>
-                          )}
-                        </button>
-
-                        <div className="platform-sign">
-                          {node.title}
-                        </div>
+                      <div className="island-node-label" title={node.title}>
+                        {node.title}
                       </div>
                     </div>
                   );
@@ -269,7 +219,48 @@ export const FeynmanMap: React.FC<FeynmanMapProps> = ({ pack, progress, onStartN
         })}
       </main>
 
-      {/* RPG-Style Stage Brief Popup */}
+      {/* Floating Bottom RPG Navigation Dock */}
+      <nav className="bottom-dock" aria-label="快捷工具栏">
+        <button
+          type="button"
+          className="dock-btn dock-btn--active"
+          onClick={() => {
+            soundEngine.play('click');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          🗺️ 浮岛地图
+        </button>
+        <button
+          type="button"
+          className="dock-btn"
+          onClick={() => {
+            soundEngine.play('open');
+            setLibraryOpen(true);
+          }}
+        >
+          📚 溯源图鉴 ({pack.sources.length})
+        </button>
+        <button
+          type="button"
+          className="dock-btn"
+          onClick={() => {
+            soundEngine.play('open');
+            setBadgesOpen(true);
+          }}
+        >
+          🏅 徽章 ({progress.unlocked_badges.length}/{pack.badges.length})
+        </button>
+        <button
+          type="button"
+          className="dock-btn"
+          onClick={() => setMuted(soundEngine.toggleMute())}
+        >
+          {muted ? '🔇 静音' : '🔊 音效'}
+        </button>
+      </nav>
+
+      {/* Node Brief Modal with "📖 去学习" + "▶ 开始挑战" */}
       {previewNode && (
         <div
           className="modal-backdrop"
@@ -280,17 +271,22 @@ export const FeynmanMap: React.FC<FeynmanMapProps> = ({ pack, progress, onStartN
             setPreviewNode(null);
           }}
         >
-          <div className="modal-panel" style={{ maxWidth: 580 }} onClick={(e) => e.stopPropagation()}>
+          <div className="parchment-modal" style={{ maxWidth: 560 }} onClick={(e) => e.stopPropagation()}>
+            <div className="parchment-pin parchment-pin--left" />
+            <div className="parchment-pin parchment-pin--right" />
+
             <div className="modal-header">
               <div>
-                <span className="level-badge">
+                <span className="gold-pill">
                   {chapterToBiome(previewNode.chapter_id).label} · LV.{previewNode.level} ({previewNode.node_id})
                 </span>
-                <h2 style={{ margin: '8px 0 0', fontSize: 20, fontWeight: 900 }}>{previewNode.title}</h2>
+                <h2 style={{ margin: '8px 0 0', fontSize: 20, fontWeight: 900, color: '#3B2818' }}>
+                  {previewNode.title}
+                </h2>
               </div>
               <button
                 type="button"
-                className="btn-paper"
+                className="btn-cream"
                 onClick={() => {
                   soundEngine.play('click');
                   setPreviewNode(null);
@@ -300,10 +296,10 @@ export const FeynmanMap: React.FC<FeynmanMapProps> = ({ pack, progress, onStartN
               </button>
             </div>
 
-            <p style={{ fontSize: 14, marginTop: 0 }}>
-              <strong>本关核心锚点：</strong>
-              {previewNode.definition}
-            </p>
+            <div className="study-block">
+              <div className="study-block-title">本关知识预览</div>
+              <p className="study-block-text">{previewNode.definition}</p>
+            </div>
 
             <div className="keyword-row" style={{ marginBottom: 14 }}>
               {previewNode.keywords.map((kw) => (
@@ -313,44 +309,93 @@ export const FeynmanMap: React.FC<FeynmanMapProps> = ({ pack, progress, onStartN
               ))}
             </div>
 
-            <div className="source-card" style={{ marginBottom: 16 }}>
-              <strong style={{ fontSize: 13 }}>闯关三步曲（约 {previewNode.estimated_minutes} 分钟）：</strong>
-              <ol style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 13, color: 'var(--ink-soft)' }}>
-                <li>热身快测：{previewNode.warmup_questions.length} 道精选选择题热身</li>
-                <li>3 轮费曼讲解：向 AI 策划萌新讲清概念、反例边界与通俗类比</li>
-                <li>四维雷达结算：获取星级、连胜打卡与 1 条精准核心漏洞诊断</li>
+            <div className="study-block" style={{ marginBottom: 16 }}>
+              <div className="study-block-title">建议通关节奏（约 {previewNode.estimated_minutes} 分钟）</div>
+              <ol className="study-list">
+                <li><strong>先去学习</strong>：1 分钟速览核心定义、设计原则、避坑提示与权威原文</li>
+                <li><strong>热身 + 3 轮费曼讲解</strong>：用自己的话教会 AI 策划萌新</li>
+                <li><strong>四维雷达结算</strong>：赢取星级、连胜与 1 条精准漏洞诊断</li>
               </ol>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+            <div className="modal-footer-actions">
               <button
                 type="button"
-                className="btn-paper"
+                className="btn-study"
                 onClick={() => {
                   soundEngine.play('open');
+                  const chosen = previewNode;
                   setPreviewNode(null);
-                  setLibraryOpen(true);
+                  setStudyNode(chosen);
                 }}
               >
-                <BookGlyph size={14} />
-                查看关联资料 ({previewNode.source_ids.join(', ')})
+                📖 去学习（知识卡片 + 原文）
               </button>
               <button
                 type="button"
-                className="btn-game"
+                className="btn-gold-play"
                 onClick={() => {
                   const chosen = previewNode;
                   setPreviewNode(null);
                   onStartNode(chosen);
                 }}
               >
-                踏上平台 · 开始挑战 ▶
+                ▶ 直接开始挑战
               </button>
             </div>
           </div>
         </div>
       )}
 
+      {/* Pre-Challenge Study Guide Modal ("去学习") */}
+      <StudyGuideModal
+        node={studyNode}
+        sources={pack.sources}
+        onClose={() => setStudyNode(null)}
+        onStartChallenge={(n) => onStartNode(n)}
+      />
+
+      {/* Achievements Modal */}
+      {badgesOpen && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => {
+            soundEngine.play('click');
+            setBadgesOpen(false);
+          }}
+        >
+          <div className="parchment-modal" style={{ maxWidth: 560 }} onClick={(e) => e.stopPropagation()}>
+            <div className="parchment-pin parchment-pin--left" />
+            <div className="parchment-pin parchment-pin--right" />
+            <div className="modal-header">
+              <h2 style={{ margin: 0, fontSize: 19, fontWeight: 900 }}>🏅 冒险徽章陈列柜</h2>
+              <button type="button" className="btn-cream" onClick={() => setBadgesOpen(false)}>
+                关闭
+              </button>
+            </div>
+            {pack.badges.map((b) => {
+              const unlocked = unlockedBadgesSet.has(b.badge_id);
+              return (
+                <div
+                  key={b.badge_id}
+                  className="study-block"
+                  style={{ opacity: unlocked ? 1 : 0.65, background: unlocked ? '#DCFCE7' : 'rgba(255,255,255,0.65)' }}
+                >
+                  <strong style={{ fontSize: 14 }}>
+                    {unlocked ? '★ ' : '☆ '}
+                    {b.title} {unlocked ? '（已解锁）' : '（未解锁）'}
+                  </strong>
+                  <div style={{ fontSize: 12.5, color: '#5C4028', marginTop: 3 }}>{b.description}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Full Source Library Modal */}
       <SourceLibraryModal
         open={libraryOpen}
         sources={pack.sources}

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { FeynmanNode, KnowledgeSource } from '../types/feynman';
 import { RadarChartSVG, type RubricReport } from '../components/RadarChartSVG';
+import { StudyGuideModal } from '../components/StudyGuideModal';
 import { BookGlyph, StarGlyph } from '../components/GameIcons';
 import { chapterToBiome, soundEngine } from '../utils/soundEngine';
 
@@ -35,6 +36,7 @@ export const FeynmanChallenge: React.FC<FeynmanChallengeProps> = ({
   const [stage, setStage] = useState<'warmup' | 'chat' | 'report'>(
     node.warmup_questions.length > 0 ? 'warmup' : 'chat'
   );
+  const [studyOpen, setStudyOpen] = useState(false);
 
   // Warmup state
   const [qIdx, setQIdx] = useState(0);
@@ -65,7 +67,6 @@ export const FeynmanChallenge: React.FC<FeynmanChallengeProps> = ({
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
 
-  // Start backend session when entering chat stage
   useEffect(() => {
     if (stage !== 'chat' || sessionId) return;
     let cancelled = false;
@@ -182,53 +183,79 @@ export const FeynmanChallenge: React.FC<FeynmanChallengeProps> = ({
 
   return (
     <div>
-      {/* Arena Header */}
       <header className="hud-bar">
         <div className="hud-inner">
-          <div className="brand-block">
-            <span className="level-badge">
-              {biome.label} · LV.{node.level}
-            </span>
+          <div className="player-badge">
+            <div className="player-avatar-frame">
+              <img src="/app/assets/mascot.png" alt="小冒险家" />
+            </div>
             <div>
-              <h1 className="brand-title">{node.title}</h1>
+              <h1 className="brand-title">
+                {biome.label} · LV.{node.level} {node.title}
+              </h1>
               <p className="brand-sub">{biome.difficultyLabel} · 节点 {node.node_id}</p>
             </div>
           </div>
 
-          <button
-            type="button"
-            className="btn-paper"
-            onClick={() => {
-              soundEngine.play('click');
-              onBackToMap(stage === 'report');
-            }}
-          >
-            ← 返回冒险地图
-          </button>
+          <div className="hud-pills">
+            <button
+              type="button"
+              className="btn-study"
+              style={{ padding: '6px 13px', fontSize: 12.5 }}
+              onClick={() => {
+                soundEngine.play('open');
+                setStudyOpen(true);
+              }}
+            >
+              📖 去学习
+            </button>
+            <button
+              type="button"
+              className="btn-cream"
+              onClick={() => {
+                soundEngine.play('click');
+                onBackToMap(stage === 'report');
+              }}
+            >
+              ← 返回浮岛地图
+            </button>
+          </div>
         </div>
       </header>
 
-      <main className="world-shell" style={{ maxWidth: 820 }}>
+      <main className="world-shell" style={{ maxWidth: 820, paddingBottom: 48 }}>
         {/* STAGE 1: WARMUP */}
         {stage === 'warmup' && node.warmup_questions[qIdx] && (
           <section className="arena-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <span className="level-badge">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8, flexWrap: 'wrap' }}>
+              <span className="gold-pill">
                 热身快测 {qIdx + 1} / {node.warmup_questions.length}
               </span>
-              <button
-                type="button"
-                className="btn-paper"
-                onClick={() => {
-                  soundEngine.play('click');
-                  setStage('chat');
-                }}
-              >
-                跳过热身，直接讲解 →
-              </button>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button
+                  type="button"
+                  className="btn-cream"
+                  onClick={() => {
+                    soundEngine.play('open');
+                    setStudyOpen(true);
+                  }}
+                >
+                  📖 先看知识卡片
+                </button>
+                <button
+                  type="button"
+                  className="btn-cream"
+                  onClick={() => {
+                    soundEngine.play('click');
+                    setStage('chat');
+                  }}
+                >
+                  跳过热身 →
+                </button>
+              </div>
             </div>
 
-            <h2 style={{ marginTop: 4, fontSize: 18 }}>{node.warmup_questions[qIdx].prompt}</h2>
+            <h2 style={{ marginTop: 4, fontSize: 18, color: '#3B2818' }}>{node.warmup_questions[qIdx].prompt}</h2>
 
             <div>
               {node.warmup_questions[qIdx].options.map((opt, idx) => {
@@ -264,7 +291,7 @@ export const FeynmanChallenge: React.FC<FeynmanChallengeProps> = ({
 
             {selectedOpt !== null && (
               <div style={{ textAlign: 'right', marginTop: 12 }}>
-                <button type="button" className="btn-game" onClick={handleNextWarmup}>
+                <button type="button" className="btn-gold-play" onClick={handleNextWarmup}>
                   {qIdx + 1 < node.warmup_questions.length ? '下一题 →' : '进入 3 轮费曼讲解 ▶'}
                 </button>
               </div>
@@ -308,15 +335,25 @@ export const FeynmanChallenge: React.FC<FeynmanChallengeProps> = ({
               {messages.map((m, i) => (
                 <div key={i} className={`bubble ${m.role === 'assistant' ? 'bubble--ai' : 'bubble--user'}`}>
                   <div className="bubble-role">
-                    {m.role === 'assistant' ? '🐣 AI 策划萌新（FeynmanStudent）' : '🧑‍🏫 你的讲解'}
+                    {m.role === 'assistant' ? (
+                      <>
+                        <img src="/app/assets/mascot.png" alt="" style={{ width: 20, height: 20 }} />
+                        AI 策划萌新（FeynmanStudent）
+                      </>
+                    ) : (
+                      '🧑‍🏫 你的讲解'
+                    )}
                   </div>
                   {m.content}
                 </div>
               ))}
               {loading && (
                 <div className="bubble bubble--ai">
-                  <div className="bubble-role">🐣 AI 策划萌新</div>
-                  正在认真思考你的讲解并准备追问…
+                  <div className="bubble-role">
+                    <img src="/app/assets/mascot.png" alt="" style={{ width: 20, height: 20 }} />
+                    AI 策划萌新
+                  </div>
+                  正在认真听你讲解并准备追问…
                 </div>
               )}
               <div ref={chatEndRef} />
@@ -342,13 +379,13 @@ export const FeynmanChallenge: React.FC<FeynmanChallengeProps> = ({
               disabled={loading || !sessionId}
             />
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
-              <span style={{ fontSize: 12, color: 'var(--ink-soft)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, gap: 10, flexWrap: 'wrap' }}>
+              <span style={{ fontSize: 12, color: '#6B4E34', fontWeight: 700 }}>
                 热身答对 {warmupCorrect}/{node.warmup_questions.length} · 完成第 3 轮后自动生成四维雷达报告
               </span>
               <button
                 type="button"
-                className="btn-game"
+                className="btn-gold-play"
                 disabled={loading || !inputText.trim() || !sessionId}
                 onClick={handleSendTurn}
               >
@@ -363,14 +400,14 @@ export const FeynmanChallenge: React.FC<FeynmanChallengeProps> = ({
           <section className="arena-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
               <div>
-                <span className="level-badge">
-                  {report.total_score >= 60 ? '🎉 平台通关！' : '📝 建议复盘后再战'}
+                <span className="gold-pill">
+                  {report.total_score >= 60 ? '🎉 浮岛平台通关！' : '📝 建议复盘后再战'}
                 </span>
-                <h2 style={{ margin: '8px 0 0', fontSize: 22, fontWeight: 900 }}>
+                <h2 style={{ margin: '8px 0 0', fontSize: 22, fontWeight: 900, color: '#3B2818' }}>
                   四维费曼诊断报告 · {report.total_score} / 100 分
                 </h2>
               </div>
-              <div className="platform-stars" style={{ padding: '6px 14px' }}>
+              <div className="island-node-stars" style={{ padding: '6px 14px' }}>
                 {[1, 2, 3].map((s) => (
                   <StarGlyph key={s} size={22} filled={earnedStars >= s} />
                 ))}
@@ -408,8 +445,8 @@ export const FeynmanChallenge: React.FC<FeynmanChallengeProps> = ({
 
             {relatedSources.length > 0 && (
               <div style={{ marginTop: 18 }}>
-                <h3 style={{ fontSize: 15, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <BookGlyph size={16} /> 本关权威溯源延伸阅读
+                <h3 style={{ fontSize: 15, display: 'flex', alignItems: 'center', gap: 6, color: '#3B2818' }}>
+                  <BookGlyph size={16} /> 本关延伸学习原文
                 </h3>
                 {relatedSources.map((src) => (
                   <div key={src.id} className="source-card">
@@ -421,7 +458,7 @@ export const FeynmanChallenge: React.FC<FeynmanChallengeProps> = ({
                         打开原文 ↗
                       </a>
                     </div>
-                    <p style={{ margin: 0, fontSize: 12.5, color: 'var(--ink-soft)' }}>{src.summary}</p>
+                    <p style={{ margin: 0, fontSize: 12.5, color: '#5C4028' }}>{src.summary}</p>
                   </div>
                 ))}
               </div>
@@ -430,18 +467,25 @@ export const FeynmanChallenge: React.FC<FeynmanChallengeProps> = ({
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 18 }}>
               <button
                 type="button"
-                className="btn-game"
+                className="btn-gold-play"
                 onClick={() => {
                   soundEngine.play('step');
                   onBackToMap(true);
                 }}
               >
-                收下星级 · 返回冒险地图 ▶
+                收下星级 · 返回浮岛地图 ▶
               </button>
             </div>
           </section>
         )}
       </main>
+
+      <StudyGuideModal
+        node={studyOpen ? node : null}
+        sources={sources}
+        onClose={() => setStudyOpen(false)}
+        onStartChallenge={() => setStudyOpen(false)}
+      />
     </div>
   );
 };
