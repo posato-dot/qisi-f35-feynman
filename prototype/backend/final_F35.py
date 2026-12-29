@@ -1,18 +1,22 @@
 """F35 Automated Evaluation Harness (Baseline, After, Ablations, Multi-Seed CI, P50/P95 Latency).
 
 Usage:
-  # Run equal-information single-turn Baseline on test split (24 items):
-  python prototype/backend/final_F35.py --mode baseline --split test --seeds 42
+  # 1) Verify your .env API key works (1 lightweight call):
+  python prototype/backend/final_F35.py --check-api
 
-  # Run full comparison (baseline + after + 2 ablations) across 3 seeds + 5 latency runs:
-  python prototype/backend/final_F35.py --mode all --split test --seeds 42,137,2026 --latency-runs 5
+  # 2) Quick dev-split check (6 items, 1 seed):
+  python prototype/backend/final_F35.py --mode all --split dev --seeds 42 --workers 3
 
-  # Verify pipeline locally without an API key (explicitly tagged fallback_smoke):
+  # 3) Full official D5 evaluation on test split (24 items x 4 modes x 3 seeds + 5 latency runs):
+  python prototype/backend/final_F35.py --mode all --split test --seeds 42,137,2026 --latency-runs 5 --workers 4
+
+  # 4) Offline fallback smoke test (explicitly tagged fallback_smoke):
   python prototype/backend/final_F35.py --mode baseline --split test --seeds 42 --dry-run-fallback
 """
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import math
 import re
@@ -51,10 +55,8 @@ def _extract_semantic_ngrams(text: str) -> set[str]:
     """Extract Chinese character bigrams and ASCII alnum tokens for transparent flaw-overlap scoring."""
     cleaned = "".join(ch for ch in (text or "").lower() if ch not in STOP_CHARS)
     tokens: set[str] = set()
-    # ASCII / alphanumeric terms (e.g. mda, dps, ttk, f2p)
     for word in re.findall(r"[a-z0-9_+-]{2,}", (text or "").lower()):
         tokens.add(word)
-    # Chinese character bigrams
     zh_chunks = re.findall(r"[\u4e00-\u9fff]+", cleaned)
     for chunk in zh_chunks:
         if len(chunk) == 1:
@@ -66,10 +68,7 @@ def _extract_semantic_ngrams(text: str) -> set[str]:
 
 
 def evaluate_flaw_match(pred_flaw: str, gold_flaw: str, threshold: float = 0.14) -> Tuple[bool, float]:
-    """Transparently check whether predicted top_flaw captures the core concepts in gold_flaw.
-
-    Returns (is_hit, recall_overlap).
-    """
+    """Transparently check whether predicted top_flaw captures the core concepts in gold_flaw."""
     gold_grams = _extract_semantic_ngrams(gold_flaw)
     pred_grams = _extract_semantic_ngrams(pred_flaw)
     if not gold_grams:
@@ -129,10 +128,9 @@ def pearson_r(xs: Sequence[float], ys: Sequence[float]) -> float:
 
 
 def _baseline_rule_fallback(node: Dict[str, Any], full_text: str) -> Dict[str, Any]:
-    """Single-turn baseline rule fallback (intentionally simpler than 3-round F35 rubric)."""
+    """Single-turn baseline rule fallback."""
     length = len(full_text.strip())
     base = 76 if length >= 50 else 66
-    # Baseline generic prompt tends to over-score fluent explanations and miss deep traps
     d_acc = min(25, max(10, round(base * 0.25)))
     d_cau = min(25, max(10, round(base * 0.25)))
     d_ply = min(25, max(10, round(base * 0.25)))
@@ -260,7 +258,7 @@ def run_single_item_ablation_no_probes(
 def run_single_item_ablation_no_rubric(
     agent: FeynmanAgent, node: Dict[str, Any], item: Dict[str, Any], *, seed: int
 ) -> Dict[str, Any]:
-    """Ablation 2: Keep 3-round progressive probes, but replace 4-dim Rubric with holistic 0-100 scoring."""
+    """Ablation 2: Keep 3-round progressive probes, replace 4-dim Rubric with holistic 0-100 scoring."""
     turns = item["student_explanation_turns"]
     opening = build_opening_prompt(node)
     history: List[Dict[str, Any]] = [{"role": "assistant", "content": opening, "round": 1}]
@@ -268,7 +266,6 @@ def run_single_item_ablation_no_rubric(
     total_tokens = 0
     any_fallback = False
 
-    # Rounds 1 & 2 keep progressive probing
     for idx in (1, 2):
         t0 = time.perf_counter()
         out = agent.process_turn(node, history, idx, turns[idx - 1], seed=seed)
@@ -280,7 +277,6 @@ def run_single_item_ablation_no_rubric(
         history.append({"role": "user", "content": turns[idx - 1], "round": idx})
         history.append({"role": "assistant", "content": out["ai_reply"], "round": out["next_round"]})
 
-    # Round 3 holistic prompt without 4-dim rubric guidance
     history.append({"role": "user", "content": turns[2], "round": 3})
     transcript = "\n".join(f"[R{h['round']} {h['role']}] {h['content']}" for h in history)
     t0 = time.perf_counter()
@@ -325,6 +321,54 @@ def run_single_item_ablation_no_rubric(
     }
 
 
+def _eval_one_item(
+    mode: str,
+    pack: Dict[str, Any],
+    item: Dict[str, Any],
+    gateway: LLMGateway,
+    seed: int,
+) -> Dict[str, Any]:
+    agent = FeynmanAgent(gateway=gateway)
+    node = get_node(pack, item["node_id"])
+    if mode == "baseline":
+        out = run_single_item_baseline(gateway, node, item, seed=seed)
+    elif mode == "after":
+        out = run_single_item_after(agent, node, item, seed=seed)
+    elif mode == "ablation_no_probes":
+        out = run_single_item_ablation_no_probes(agent, node, item, seed=seed)
+    elif mode == "ablation_no_rubric":
+        out = run_single_item_ablation_no_rubric(agent, node, item, seed=seed)
+    else:
+        raise ValueError(f"Unknown mode: {mode}")
+
+    report = out["report"]
+    gold_scores = item["gold_scores"]
+    gold_flaw = item["gold_flaw"]
+    flaw_hit, flaw_overlap = evaluate_flaw_match(report["top_flaw"], gold_flaw)
+    abs_err = abs(float(report["total_score"]) - float(gold_scores["total_score"]))
+    dim_abs_err = {dim: abs(float(report[dim]) - float(gold_scores[dim])) for dim in RUBRIC_DIMS}
+    return {
+        "id": item["id"],
+        "node_id": item["node_id"],
+        "category": item["category"],
+        "split": item["split"],
+        "seed": seed,
+        "gold_total_score": gold_scores["total_score"],
+        "pred_total_score": report["total_score"],
+        "abs_error": abs_err,
+        "dim_abs_errors": dim_abs_err,
+        "gold_flaw": gold_flaw,
+        "pred_flaw": report["top_flaw"],
+        "flaw_hit": flaw_hit,
+        "flaw_overlap": flaw_overlap,
+        "latency_s": out["latency_s"],
+        "tokens": out["tokens"],
+        "fallback_used": out["fallback_used"],
+        "rubric_valid": out["rubric_valid"],
+        "model": out["model"],
+    }
+
+
 def evaluate_mode_once(
     mode: str,
     pack: Dict[str, Any],
@@ -332,55 +376,45 @@ def evaluate_mode_once(
     gateway: LLMGateway,
     *,
     seed: int,
+    workers: int = 1,
+    verbose: bool = False,
 ) -> Dict[str, Any]:
     """Run one seed of a given evaluation mode over the selected split items."""
-    agent = FeynmanAgent(gateway=gateway)
-    records: List[Dict[str, Any]] = []
+    total = len(items)
+    records_by_idx: Dict[int, Dict[str, Any]] = {}
 
-    for item in items:
-        node = get_node(pack, item["node_id"])
-        if mode == "baseline":
-            out = run_single_item_baseline(gateway, node, item, seed=seed)
-        elif mode == "after":
-            out = run_single_item_after(agent, node, item, seed=seed)
-        elif mode == "ablation_no_probes":
-            out = run_single_item_ablation_no_probes(agent, node, item, seed=seed)
-        elif mode == "ablation_no_rubric":
-            out = run_single_item_ablation_no_rubric(agent, node, item, seed=seed)
-        else:
-            raise ValueError(f"Unknown mode: {mode}")
-
-        report = out["report"]
-        gold_scores = item["gold_scores"]
-        gold_flaw = item["gold_flaw"]
-        flaw_hit, flaw_overlap = evaluate_flaw_match(report["top_flaw"], gold_flaw)
-        abs_err = abs(float(report["total_score"]) - float(gold_scores["total_score"]))
-        dim_abs_err = {
-            dim: abs(float(report[dim]) - float(gold_scores[dim])) for dim in RUBRIC_DIMS
-        }
-        records.append(
-            {
-                "id": item["id"],
-                "node_id": item["node_id"],
-                "category": item["category"],
-                "split": item["split"],
-                "seed": seed,
-                "gold_total_score": gold_scores["total_score"],
-                "pred_total_score": report["total_score"],
-                "abs_error": abs_err,
-                "dim_abs_errors": dim_abs_err,
-                "gold_flaw": gold_flaw,
-                "pred_flaw": report["top_flaw"],
-                "flaw_hit": flaw_hit,
-                "flaw_overlap": flaw_overlap,
-                "latency_s": out["latency_s"],
-                "tokens": out["tokens"],
-                "fallback_used": out["fallback_used"],
-                "rubric_valid": out["rubric_valid"],
-                "model": out["model"],
+    if workers <= 1:
+        for i, item in enumerate(items, start=1):
+            rec = _eval_one_item(mode, pack, item, gateway, seed)
+            records_by_idx[i - 1] = rec
+            if verbose:
+                print(
+                    f"  [{mode} seed={seed}] {i}/{total} {rec['id']} | "
+                    f"score={rec['pred_total_score']} (gold={rec['gold_total_score']}) | "
+                    f"flaw_hit={rec['flaw_hit']} | fb={rec['fallback_used']} | {rec['latency_s']:.2f}s",
+                    flush=True,
+                )
+    else:
+        done = 0
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            future_map = {
+                ex.submit(_eval_one_item, mode, pack, item, gateway, seed): idx
+                for idx, item in enumerate(items)
             }
-        )
+            for fut in as_completed(future_map):
+                idx = future_map[fut]
+                rec = fut.result()
+                records_by_idx[idx] = rec
+                done += 1
+                if verbose:
+                    print(
+                        f"  [{mode} seed={seed}] {done}/{total} {rec['id']} | "
+                        f"score={rec['pred_total_score']} (gold={rec['gold_total_score']}) | "
+                        f"flaw_hit={rec['flaw_hit']} | fb={rec['fallback_used']} | {rec['latency_s']:.2f}s",
+                        flush=True,
+                    )
 
+    records = [records_by_idx[i] for i in range(total)]
     return summarize_seed_records(mode, seed, records)
 
 
@@ -457,9 +491,7 @@ def aggregate_multi_seed(mode: str, split: str, seed_runs: List[Dict[str, Any]],
         "latency_p50_s": round(percentile(all_latencies, 50), 4),
         "latency_p95_s": round(percentile(all_latencies, 95), 4),
         "avg_tokens_per_item": round(sum(all_tokens) / len(all_tokens), 2) if all_tokens else 0.0,
-        "per_seed": [
-            {k: v for k, v in s.items() if k != "records"} for s in seed_runs
-        ],
+        "per_seed": [{k: v for k, v in s.items() if k != "records"} for s in seed_runs],
     }
 
 
@@ -506,6 +538,7 @@ def load_eval_items(split: str, dataset_path: Path = DATASET_PATH) -> List[Dict[
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="F35 automated evaluation harness")
+    parser.add_argument("--check-api", action="store_true", help="Send 1 quick ping to verify .env LLM credentials")
     parser.add_argument(
         "--mode",
         choices=["baseline", "after", "ablation_no_probes", "ablation_no_rubric", "all"],
@@ -514,6 +547,7 @@ def main() -> None:
     parser.add_argument("--split", choices=["test", "dev", "all"], default="test")
     parser.add_argument("--seeds", default="42", help="Comma-separated integer seeds, e.g. 42,137,2026")
     parser.add_argument("--latency-runs", type=int, default=1, help="Extra timing runs on first item for P50/P95 check")
+    parser.add_argument("--workers", type=int, default=4, help="Concurrent worker threads (default 4)")
     parser.add_argument(
         "--dry-run-fallback",
         action="store_true",
@@ -522,33 +556,48 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=RESULTS_ROOT)
     args = parser.parse_args()
 
-    seeds = [int(s.strip()) for s in args.seeds.split(",") if s.strip()]
-    pack = load_pack("game_design_v1")
-    items = load_eval_items(args.split)
-
     gateway = LLMGateway(api_key="" if args.dry_run_fallback else None)
+
+    if args.check_api:
+        if not gateway.is_configured:
+            print("API_CHECK_FAILED: LLM_API_KEY not found in environment or prototype/backend/.env", file=sys.stderr)
+            raise SystemExit(2)
+        print(f"Testing LLM endpoint: {gateway.base_url} | model={gateway.model} ...", flush=True)
+        res = gateway.chat([{"role": "user", "content": "Reply with exactly: OK"}], temperature=0.0, max_tokens=16)
+        if res.ok:
+            print(f"API_CHECK_OK | reply={res.content.strip()!r} | latency={res.latency_ms}ms | tokens={res.total_tokens}")
+            return
+        print(f"API_CHECK_FAILED | error={res.error}", file=sys.stderr)
+        raise SystemExit(1)
+
     if not args.dry_run_fallback and not gateway.is_configured:
         print(
-            "ERROR: LLM_API_KEY not configured in environment or .env.\n"
-            "Please configure LLM_API_KEY/LLM_BASE_URL/LLM_MODEL in prototype/backend/.env for real cloud evaluation,\n"
-            "or pass --dry-run-fallback to verify the pipeline offline (outputs labeled fallback_smoke).",
+            "ERROR: LLM_API_KEY not configured in environment or prototype/backend/.env.\n"
+            "Copy prototype/backend/.env.example to prototype/backend/.env and fill in your credentials.",
             file=sys.stderr,
         )
         raise SystemExit(2)
+
+    seeds = [int(s.strip()) for s in args.seeds.split(",") if s.strip()]
+    pack = load_pack("game_design_v1")
+    items = load_eval_items(args.split)
 
     modes = ["baseline", "after", "ablation_no_probes", "ablation_no_rubric"] if args.mode == "all" else [args.mode]
     summaries: Dict[str, Any] = {}
     first_seed_records: Dict[str, List[Dict[str, Any]]] = {}
 
     for m in modes:
-        seed_runs = [evaluate_mode_once(m, pack, items, gateway, seed=s) for s in seeds]
+        print(f"\n=== Running mode={m} | split={args.split} ({len(items)} items) | seeds={seeds} | workers={args.workers} ===", flush=True)
+        seed_runs = [
+            evaluate_mode_once(m, pack, items, gateway, seed=s, workers=args.workers, verbose=True)
+            for s in seeds
+        ]
         agg = aggregate_multi_seed(m, args.split, seed_runs, is_dry_run_fallback=args.dry_run_fallback)
 
-        # Optional dedicated latency micro-benchmark across N consecutive runs on item[0]
         if args.latency_runs > 1 and items:
             probe_latencies: List[float] = []
             for r_i in range(args.latency_runs):
-                one = evaluate_mode_once(m, pack, [items[0]], gateway, seed=seeds[0] + r_i)
+                one = evaluate_mode_once(m, pack, [items[0]], gateway, seed=seeds[0] + r_i, workers=1, verbose=False)
                 probe_latencies.append(one["records"][0]["latency_s"])
             agg["dedicated_latency_benchmark"] = {
                 "runs": args.latency_runs,
@@ -571,11 +620,12 @@ def main() -> None:
         summaries[m] = agg
         first_seed_records[m] = seed_runs[0]["records"]
         print(
-            f"[{m}] split={args.split} seeds={seeds} dry_run={args.dry_run_fallback} | "
-            f"flaw_rate={agg['flaw_detection_rate_ci95']['mean']:.4f} | "
-            f"MAE={agg['score_mae_ci95']['mean']:.3f} | "
-            f"r={agg['score_pearson_r_ci95']['mean']:.4f} | "
-            f"fallback={agg['fallback_rate_mean']:.2%}"
+            f"[SUMMARY {m}] flaw_rate={agg['flaw_detection_rate_ci95']['mean']:.4f} "
+            f"(CI95: {agg['flaw_detection_rate_ci95']['ci95_low']:.4f}..{agg['flaw_detection_rate_ci95']['ci95_high']:.4f}) | "
+            f"MAE={agg['score_mae_ci95']['mean']:.3f} | r={agg['score_pearson_r_ci95']['mean']:.4f} | "
+            f"P50={agg['latency_p50_s']:.2f}s P95={agg['latency_p95_s']:.2f}s | "
+            f"tokens={agg['avg_tokens_per_item']:.1f} | fallback={agg['fallback_rate_mean']:.2%}",
+            flush=True,
         )
 
     if "baseline" in first_seed_records and "after" in first_seed_records:
@@ -596,7 +646,7 @@ def main() -> None:
             ),
             encoding="utf-8",
         )
-        print(f"COMPARISON_SAVED: {comp_path} (degraded_cases={len(degraded)})")
+        print(f"\nCOMPARISON_SAVED: {comp_path} (degraded_cases={len(degraded)})", flush=True)
 
 
 if __name__ == "__main__":
