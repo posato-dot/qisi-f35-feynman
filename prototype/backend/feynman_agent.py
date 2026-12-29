@@ -273,13 +273,19 @@ class FeynmanAgent:
             transcript_lines.append(f"[R{h.get('round', 0)} {who}] {h['content']}")
         transcript = "\n".join(transcript_lines)
         system_prompt = (
-            "你是严谨的游戏策划教学评审员。请严格根据以下四维 Rubric 对学习者的费曼讲解对话打分，"
+            "你是严谨且评分尺度校准的游戏策划教学评审员。请严格根据以下四维 Rubric 对学习者的费曼讲解对话打分，"
             "并且只输出合法的 JSON 对象（不要输出 Markdown 或任何多余解释）。\n"
             "四维评分标准（每项 0~25 整数，总分 total_score 为四项之和）：\n"
-            "1. accuracy: 核心概念、机制与因果关系无硬伤\n"
+            "1. accuracy: 核心概念、机制与因果关系是否准确无硬伤\n"
             "2. causality_and_boundary: 是否说清前提条件、副作用与极端/反例情况\n"
-            "3. player_grounding: 是否落到具体机制、指标或玩家体验，而非空洞背名词\n"
+            "3. player_grounding: 是否落到具体游戏机制、指标或玩家体验，而非空洞背名词\n"
             "4. clarity: 初学者能否听懂，类比是否恰当、有无堆砌黑话\n"
+            "单维分档锚点（0~25 分）：\n"
+            "- 20~25 分（优秀）：核心准确、有具体机制/玩家案例或恰当类比，仅缺次要边界细节（总分约 80~95）；\n"
+            "- 15~19 分（良好/边界）：主干概念正确，但缺少关键边界条件、反例或落地案例（总分约 60~79）；\n"
+            "- 8~14 分（薄弱/含误区）：仅罗列术语、逻辑跳跃或包含典型设计误区（总分约 35~55）；\n"
+            "- 0~7 分（严重错误/空泛）：完全跑题、概念颠倒或落入严重陷阱。\n"
+            "评审原则：综合学习者在全部轮次中对目标知识点的实际理解程度打分，不要因口语化表达或局部措辞未逐字对应追问而过度扣分，同时精准指出最核心的 1 个知识漏洞（top_flaw）。\n"
             "必填字段：accuracy, causality_and_boundary, player_grounding, clarity, total_score, "
             "top_flaw（最该补的 1 个核心漏洞）, evidence_quote（直接引用学习者原话）, next_action（1 句可执行改进建议）。"
         )
@@ -313,7 +319,7 @@ class FeynmanAgent:
                 history + [{"role": "user", "content": user_message, "round": current_round}],
                 next_round,
             )
-            res: LLMCallResult = self.gateway.chat(msgs, temperature=0.4, max_tokens=1024, seed=seed)
+            res: LLMCallResult = self.gateway.chat(msgs, temperature=0.4, max_tokens=2048, seed=seed)
             if res.ok and res.content:
                 reply = res.content
                 fallback_used = False
