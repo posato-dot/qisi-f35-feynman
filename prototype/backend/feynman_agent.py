@@ -313,7 +313,7 @@ class FeynmanAgent:
                 history + [{"role": "user", "content": user_message, "round": current_round}],
                 next_round,
             )
-            res: LLMCallResult = self.gateway.chat(msgs, temperature=0.4, max_tokens=220, seed=seed)
+            res: LLMCallResult = self.gateway.chat(msgs, temperature=0.4, max_tokens=1024, seed=seed)
             if res.ok and res.content:
                 reply = res.content
                 fallback_used = False
@@ -344,9 +344,9 @@ class FeynmanAgent:
         model_name = self.gateway.model
 
         if self.gateway.is_configured:
-            for attempt in range(3):
+            for attempt in range(2):
                 res = self.gateway.chat(
-                    rubric_msgs, temperature=0.1, max_tokens=450, seed=seed, json_mode=True
+                    rubric_msgs, temperature=0.1, max_tokens=2048, seed=seed, json_mode=True
                 )
                 total_latency += res.latency_ms
                 total_tokens += res.total_tokens

@@ -168,8 +168,9 @@ def run_single_item_baseline(
     res = gateway.chat(
         [{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}],
         temperature=0.2,
-        max_tokens=450,
+        max_tokens=2048,
         seed=seed,
+        json_mode=True,
     )
     latency_s = time.perf_counter() - t0
     report = None
@@ -293,8 +294,9 @@ def run_single_item_ablation_no_rubric(
             {"role": "user", "content": f"知识点：{node['title']}\n对话：\n{transcript}"},
         ],
         temperature=0.2,
-        max_tokens=450,
+        max_tokens=2048,
         seed=seed,
+        json_mode=True,
     )
     total_latency_s += time.perf_counter() - t0
     total_tokens += res.total_tokens

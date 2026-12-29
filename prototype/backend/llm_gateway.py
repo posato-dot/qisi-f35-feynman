@@ -73,7 +73,7 @@ class LLMGateway:
         ).rstrip("/")
         self.model = (model if model is not None else os.getenv("LLM_MODEL", "gpt-4o-mini")).strip()
         self.timeout_sec = float(
-            timeout_sec if timeout_sec is not None else os.getenv("LLM_TIMEOUT_SEC", "25")
+            timeout_sec if timeout_sec is not None else os.getenv("LLM_TIMEOUT_SEC", "45")
         )
         self.max_retries = max(0, int(max_retries))
 
