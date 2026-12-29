@@ -138,18 +138,21 @@ class LLMGateway:
                     p_tok = int(usage.get("prompt_tokens", 0))
                     c_tok = int(usage.get("completion_tokens", 0))
                     t_tok = int(usage.get("total_tokens", p_tok + c_tok))
-                    return LLMCallResult(
-                        ok=True,
-                        content=content,
-                        latency_ms=int((time.perf_counter() - t0) * 1000),
-                        prompt_tokens=p_tok,
-                        completion_tokens=c_tok,
-                        total_tokens=t_tok,
-                        retries=attempt,
-                        fallback_used=False,
-                        model=self.model,
-                    )
-                last_err = f"HTTP {resp.status_code}: {resp.text[:200]}"
+                    if content:
+                        return LLMCallResult(
+                            ok=True,
+                            content=content,
+                            latency_ms=int((time.perf_counter() - t0) * 1000),
+                            prompt_tokens=p_tok,
+                            completion_tokens=c_tok,
+                            total_tokens=t_tok,
+                            retries=attempt,
+                            fallback_used=False,
+                            model=self.model,
+                        )
+                    last_err = f"Empty content on HTTP 200 (completion_tokens={c_tok})"
+                else:
+                    last_err = f"HTTP {resp.status_code}: {resp.text[:200]}"
             except Exception as exc:  # noqa: BLE001
                 last_err = f"{type(exc).__name__}: {exc}"
 
