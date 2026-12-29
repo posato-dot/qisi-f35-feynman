@@ -1,0 +1,726 @@
+{
+  "generated_at": "2026-12-29T08:17:54.648726+00:00",
+  "split": "test",
+  "is_dry_run_fallback": false,
+  "summaries": {
+    "baseline": {
+      "mode": "baseline",
+      "split": "test",
+      "generated_at": "2026-12-29T07:36:24.444568+00:00",
+      "is_cloud_llm_run": false,
+      "is_dry_run_fallback": false,
+      "seeds": [
+        42,
+        137,
+        2026
+      ],
+      "flaw_detection_rate_ci95": {
+        "n": 3,
+        "mean": 0.3055,
+        "std": 0.2097,
+        "ci95_low": -0.2155,
+        "ci95_high": 0.8266
+      },
+      "score_mae_ci95": {
+        "n": 3,
+        "mean": 21.7223,
+        "std": 3.0865,
+        "ci95_low": 14.0544,
+        "ci95_high": 29.3903
+      },
+      "score_pearson_r_ci95": {
+        "n": 3,
+        "mean": 0.1456,
+        "std": 0.6992,
+        "ci95_low": -1.5915,
+        "ci95_high": 1.8827
+      },
+      "fallback_rate_mean": 0.5417,
+      "latency_p50_s": 117.4186,
+      "latency_p95_s": 120.3437,
+      "avg_tokens_per_item": 379.83,
+      "per_seed": [
+        {
+          "mode": "baseline",
+          "seed": 42,
+          "total_items": 24,
+          "fallback_count": 1,
+          "fallback_rate": 0.0417,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.5,
+            "score_mae": 20.792,
+            "dim_mae": {
+              "accuracy": 5.458,
+              "causality_and_boundary": 4.958,
+              "player_grounding": 6.708,
+              "clarity": 4.25
+            },
+            "score_pearson_r": 0.9062,
+            "latency_p50_s": 13.4239,
+            "latency_p95_s": 15.805,
+            "avg_tokens": 780.75
+          },
+          "cloud_only_isolated": {
+            "count": 23,
+            "flaw_detection_rate": 0.5217,
+            "score_mae": 21.435,
+            "dim_mae": {
+              "accuracy": 5.565,
+              "causality_and_boundary": 5.087,
+              "player_grounding": 6.957,
+              "clarity": 4.261
+            },
+            "score_pearson_r": 0.9071,
+            "latency_p50_s": 13.3913,
+            "latency_p95_s": 15.8371,
+            "avg_tokens": 778.57
+          }
+        },
+        {
+          "mode": "baseline",
+          "seed": 137,
+          "total_items": 24,
+          "fallback_count": 14,
+          "fallback_rate": 0.5833,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.3333,
+            "score_mae": 25.167,
+            "dim_mae": {
+              "accuracy": 7.083,
+              "causality_and_boundary": 7.667,
+              "player_grounding": 7.333,
+              "clarity": 3.167
+            },
+            "score_pearson_r": -0.4693,
+            "latency_p50_s": 117.4555,
+            "latency_p95_s": 120.4424,
+            "avg_tokens": 358.75
+          },
+          "cloud_only_isolated": {
+            "count": 10,
+            "flaw_detection_rate": 0.7,
+            "score_mae": 22.4,
+            "dim_mae": {
+              "accuracy": 5.9,
+              "causality_and_boundary": 4.8,
+              "player_grounding": 6.9,
+              "clarity": 4.8
+            },
+            "score_pearson_r": 0.9609,
+            "latency_p50_s": 13.5959,
+            "latency_p95_s": 16.4169,
+            "avg_tokens": 861.0
+          }
+        },
+        {
+          "mode": "baseline",
+          "seed": 2026,
+          "total_items": 24,
+          "fallback_count": 24,
+          "fallback_rate": 1.0,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.0833,
+            "score_mae": 19.208,
+            "dim_mae": {
+              "accuracy": 6.0,
+              "causality_and_boundary": 6.5,
+              "player_grounding": 5.125,
+              "clarity": 2.5
+            },
+            "score_pearson_r": 0.0,
+            "latency_p50_s": 119.5734,
+            "latency_p95_s": 120.3525,
+            "avg_tokens": 0.0
+          },
+          "cloud_only_isolated": {
+            "count": 0,
+            "flaw_detection_rate": null,
+            "score_mae": null,
+            "dim_mae": {},
+            "score_pearson_r": null,
+            "latency_p50_s": null,
+            "latency_p95_s": null,
+            "avg_tokens": null
+          }
+        }
+      ],
+      "dedicated_latency_benchmark": {
+        "runs": 5,
+        "item_id": "EVAL-N03",
+        "p50_s": 114.9271,
+        "p95_s": 116.132,
+        "raw_s": [
+          115.6267,
+          114.4154,
+          114.8882,
+          114.9271,
+          116.2583
+        ]
+      }
+    },
+    "after": {
+      "mode": "after",
+      "split": "test",
+      "generated_at": "2026-12-29T08:00:48.685402+00:00",
+      "is_cloud_llm_run": true,
+      "is_dry_run_fallback": false,
+      "seeds": [
+        42,
+        137,
+        2026
+      ],
+      "flaw_detection_rate_ci95": {
+        "n": 3,
+        "mean": 0.6111,
+        "std": 0.0867,
+        "ci95_low": 0.3957,
+        "ci95_high": 0.8265
+      },
+      "score_mae_ci95": {
+        "n": 3,
+        "mean": 28.875,
+        "std": 0.5462,
+        "ci95_low": 27.5179,
+        "ci95_high": 30.2321
+      },
+      "score_pearson_r_ci95": {
+        "n": 3,
+        "mean": 0.8932,
+        "std": 0.0242,
+        "ci95_low": 0.8331,
+        "ci95_high": 0.9533
+      },
+      "fallback_rate_mean": 0.0833,
+      "latency_p50_s": 35.5982,
+      "latency_p95_s": 435.5356,
+      "avg_tokens_per_item": 2872.31,
+      "per_seed": [
+        {
+          "mode": "after",
+          "seed": 42,
+          "total_items": 24,
+          "fallback_count": 6,
+          "fallback_rate": 0.25,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.5417,
+            "score_mae": 28.292,
+            "dim_mae": {
+              "accuracy": 5.833,
+              "causality_and_boundary": 5.708,
+              "player_grounding": 7.208,
+              "clarity": 9.542
+            },
+            "score_pearson_r": 0.8785,
+            "latency_p50_s": 40.227,
+            "latency_p95_s": 436.2558,
+            "avg_tokens": 2620.71
+          },
+          "cloud_only_isolated": {
+            "count": 18,
+            "flaw_detection_rate": 0.5556,
+            "score_mae": 29.0,
+            "dim_mae": {
+              "accuracy": 5.667,
+              "causality_and_boundary": 5.556,
+              "player_grounding": 7.278,
+              "clarity": 10.5
+            },
+            "score_pearson_r": 0.7553,
+            "latency_p50_s": 38.9014,
+            "latency_p95_s": 52.1039,
+            "avg_tokens": 2984.67
+          }
+        },
+        {
+          "mode": "after",
+          "seed": 137,
+          "total_items": 24,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.5833,
+            "score_mae": 28.958,
+            "dim_mae": {
+              "accuracy": 5.875,
+              "causality_and_boundary": 6.125,
+              "player_grounding": 7.333,
+              "clarity": 9.625
+            },
+            "score_pearson_r": 0.88,
+            "latency_p50_s": 35.0562,
+            "latency_p95_s": 45.5642,
+            "avg_tokens": 3124.67
+          },
+          "cloud_only_isolated": {
+            "count": 24,
+            "flaw_detection_rate": 0.5833,
+            "score_mae": 28.958,
+            "dim_mae": {
+              "accuracy": 5.875,
+              "causality_and_boundary": 6.125,
+              "player_grounding": 7.333,
+              "clarity": 9.625
+            },
+            "score_pearson_r": 0.88,
+            "latency_p50_s": 35.0562,
+            "latency_p95_s": 45.5642,
+            "avg_tokens": 3124.67
+          }
+        },
+        {
+          "mode": "after",
+          "seed": 2026,
+          "total_items": 24,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.7083,
+            "score_mae": 29.375,
+            "dim_mae": {
+              "accuracy": 6.0,
+              "causality_and_boundary": 5.958,
+              "player_grounding": 7.583,
+              "clarity": 9.833
+            },
+            "score_pearson_r": 0.9211,
+            "latency_p50_s": 32.7975,
+            "latency_p95_s": 36.2967,
+            "avg_tokens": 2871.54
+          },
+          "cloud_only_isolated": {
+            "count": 24,
+            "flaw_detection_rate": 0.7083,
+            "score_mae": 29.375,
+            "dim_mae": {
+              "accuracy": 6.0,
+              "causality_and_boundary": 5.958,
+              "player_grounding": 7.583,
+              "clarity": 9.833
+            },
+            "score_pearson_r": 0.9211,
+            "latency_p50_s": 32.7975,
+            "latency_p95_s": 36.2967,
+            "avg_tokens": 2871.54
+          }
+        }
+      ],
+      "dedicated_latency_benchmark": {
+        "runs": 5,
+        "item_id": "EVAL-N03",
+        "p50_s": 27.3566,
+        "p95_s": 33.0406,
+        "raw_s": [
+          27.3566,
+          29.6879,
+          26.374,
+          33.8788,
+          26.7576
+        ]
+      }
+    },
+    "ablation_no_probes": {
+      "mode": "ablation_no_probes",
+      "split": "test",
+      "generated_at": "2026-12-29T08:05:42.828548+00:00",
+      "is_cloud_llm_run": true,
+      "is_dry_run_fallback": false,
+      "seeds": [
+        42,
+        137,
+        2026
+      ],
+      "flaw_detection_rate_ci95": {
+        "n": 3,
+        "mean": 0.6528,
+        "std": 0.1273,
+        "ci95_low": 0.3366,
+        "ci95_high": 0.969
+      },
+      "score_mae_ci95": {
+        "n": 3,
+        "mean": 18.833,
+        "std": 1.4416,
+        "ci95_low": 15.2517,
+        "ci95_high": 22.4143
+      },
+      "score_pearson_r_ci95": {
+        "n": 3,
+        "mean": 0.9251,
+        "std": 0.0091,
+        "ci95_low": 0.9024,
+        "ci95_high": 0.9478
+      },
+      "fallback_rate_mean": 0.0,
+      "latency_p50_s": 11.9234,
+      "latency_p95_s": 13.8665,
+      "avg_tokens_per_item": 1227.82,
+      "per_seed": [
+        {
+          "mode": "ablation_no_probes",
+          "seed": 42,
+          "total_items": 24,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.5417,
+            "score_mae": 20.333,
+            "dim_mae": {
+              "accuracy": 4.708,
+              "causality_and_boundary": 4.833,
+              "player_grounding": 5.25,
+              "clarity": 5.542
+            },
+            "score_pearson_r": 0.9264,
+            "latency_p50_s": 11.6914,
+            "latency_p95_s": 12.9645,
+            "avg_tokens": 1194.0
+          },
+          "cloud_only_isolated": {
+            "count": 24,
+            "flaw_detection_rate": 0.5417,
+            "score_mae": 20.333,
+            "dim_mae": {
+              "accuracy": 4.708,
+              "causality_and_boundary": 4.833,
+              "player_grounding": 5.25,
+              "clarity": 5.542
+            },
+            "score_pearson_r": 0.9264,
+            "latency_p50_s": 11.6914,
+            "latency_p95_s": 12.9645,
+            "avg_tokens": 1194.0
+          }
+        },
+        {
+          "mode": "ablation_no_probes",
+          "seed": 137,
+          "total_items": 24,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.625,
+            "score_mae": 17.458,
+            "dim_mae": {
+              "accuracy": 4.208,
+              "causality_and_boundary": 3.958,
+              "player_grounding": 4.458,
+              "clarity": 4.833
+            },
+            "score_pearson_r": 0.9154,
+            "latency_p50_s": 12.486,
+            "latency_p95_s": 14.1949,
+            "avg_tokens": 1266.08
+          },
+          "cloud_only_isolated": {
+            "count": 24,
+            "flaw_detection_rate": 0.625,
+            "score_mae": 17.458,
+            "dim_mae": {
+              "accuracy": 4.208,
+              "causality_and_boundary": 3.958,
+              "player_grounding": 4.458,
+              "clarity": 4.833
+            },
+            "score_pearson_r": 0.9154,
+            "latency_p50_s": 12.486,
+            "latency_p95_s": 14.1949,
+            "avg_tokens": 1266.08
+          }
+        },
+        {
+          "mode": "ablation_no_probes",
+          "seed": 2026,
+          "total_items": 24,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.7917,
+            "score_mae": 18.708,
+            "dim_mae": {
+              "accuracy": 4.625,
+              "causality_and_boundary": 4.333,
+              "player_grounding": 4.708,
+              "clarity": 5.042
+            },
+            "score_pearson_r": 0.9335,
+            "latency_p50_s": 11.599,
+            "latency_p95_s": 14.0508,
+            "avg_tokens": 1223.38
+          },
+          "cloud_only_isolated": {
+            "count": 24,
+            "flaw_detection_rate": 0.7917,
+            "score_mae": 18.708,
+            "dim_mae": {
+              "accuracy": 4.625,
+              "causality_and_boundary": 4.333,
+              "player_grounding": 4.708,
+              "clarity": 5.042
+            },
+            "score_pearson_r": 0.9335,
+            "latency_p50_s": 11.599,
+            "latency_p95_s": 14.0508,
+            "avg_tokens": 1223.38
+          }
+        }
+      ],
+      "dedicated_latency_benchmark": {
+        "runs": 5,
+        "item_id": "EVAL-N03",
+        "p50_s": 10.3899,
+        "p95_s": 11.8203,
+        "raw_s": [
+          10.3899,
+          12.0816,
+          10.0751,
+          10.7753,
+          9.155
+        ]
+      }
+    },
+    "ablation_no_rubric": {
+      "mode": "ablation_no_rubric",
+      "split": "test",
+      "generated_at": "2026-12-29T08:14:53.908116+00:00",
+      "is_cloud_llm_run": true,
+      "is_dry_run_fallback": false,
+      "seeds": [
+        42,
+        137,
+        2026
+      ],
+      "flaw_detection_rate_ci95": {
+        "n": 3,
+        "mean": 0.1667,
+        "std": 0.0,
+        "ci95_low": 0.1667,
+        "ci95_high": 0.1667
+      },
+      "score_mae_ci95": {
+        "n": 3,
+        "mean": 17.1387,
+        "std": 2.7335,
+        "ci95_low": 10.3478,
+        "ci95_high": 23.9295
+      },
+      "score_pearson_r_ci95": {
+        "n": 3,
+        "mean": 0.2078,
+        "std": 0.208,
+        "ci95_low": -0.309,
+        "ci95_high": 0.7247
+      },
+      "fallback_rate_mean": 0.1945,
+      "latency_p50_s": 37.4475,
+      "latency_p95_s": 45.4582,
+      "avg_tokens_per_item": 3094.93,
+      "per_seed": [
+        {
+          "mode": "ablation_no_rubric",
+          "seed": 42,
+          "total_items": 24,
+          "fallback_count": 4,
+          "fallback_rate": 0.1667,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.1667,
+            "score_mae": 19.458,
+            "dim_mae": {
+              "accuracy": 5.792,
+              "causality_and_boundary": 5.208,
+              "player_grounding": 5.375,
+              "clarity": 4.5
+            },
+            "score_pearson_r": 0.0467,
+            "latency_p50_s": 37.7077,
+            "latency_p95_s": 44.9184,
+            "avg_tokens": 3263.38
+          },
+          "cloud_only_isolated": {
+            "count": 20,
+            "flaw_detection_rate": 0.2,
+            "score_mae": 18.1,
+            "dim_mae": {
+              "accuracy": 5.3,
+              "causality_and_boundary": 4.5,
+              "player_grounding": 5.05,
+              "clarity": 4.85
+            },
+            "score_pearson_r": 0.2548,
+            "latency_p50_s": 37.993,
+            "latency_p95_s": 45.7636,
+            "avg_tokens": 3283.65
+          }
+        },
+        {
+          "mode": "ablation_no_rubric",
+          "seed": 137,
+          "total_items": 24,
+          "fallback_count": 4,
+          "fallback_rate": 0.1667,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.1667,
+            "score_mae": 17.833,
+            "dim_mae": {
+              "accuracy": 5.292,
+              "causality_and_boundary": 4.667,
+              "player_grounding": 4.833,
+              "clarity": 3.792
+            },
+            "score_pearson_r": 0.1341,
+            "latency_p50_s": 36.8549,
+            "latency_p95_s": 42.4304,
+            "avg_tokens": 2930.5
+          },
+          "cloud_only_isolated": {
+            "count": 20,
+            "flaw_detection_rate": 0.15,
+            "score_mae": 16.35,
+            "dim_mae": {
+              "accuracy": 4.9,
+              "causality_and_boundary": 3.75,
+              "player_grounding": 4.4,
+              "clarity": 4.2
+            },
+            "score_pearson_r": 0.3493,
+            "latency_p50_s": 36.8327,
+            "latency_p95_s": 41.2044,
+            "avg_tokens": 2906.15
+          }
+        },
+        {
+          "mode": "ablation_no_rubric",
+          "seed": 2026,
+          "total_items": 24,
+          "fallback_count": 6,
+          "fallback_rate": 0.25,
+          "overall": {
+            "count": 24,
+            "flaw_detection_rate": 0.1667,
+            "score_mae": 14.125,
+            "dim_mae": {
+              "accuracy": 4.458,
+              "causality_and_boundary": 3.958,
+              "player_grounding": 4.125,
+              "clarity": 3.833
+            },
+            "score_pearson_r": 0.4427,
+            "latency_p50_s": 38.014,
+            "latency_p95_s": 59.7884,
+            "avg_tokens": 3090.92
+          },
+          "cloud_only_isolated": {
+            "count": 18,
+            "flaw_detection_rate": 0.2222,
+            "score_mae": 15.333,
+            "dim_mae": {
+              "accuracy": 4.778,
+              "causality_and_boundary": 4.333,
+              "player_grounding": 4.722,
+              "clarity": 4.167
+            },
+            "score_pearson_r": 0.1433,
+            "latency_p50_s": 38.014,
+            "latency_p95_s": 47.4938,
+            "avg_tokens": 3096.83
+          }
+        }
+      ],
+      "dedicated_latency_benchmark": {
+        "runs": 5,
+        "item_id": "EVAL-N03",
+        "p50_s": 33.3036,
+        "p95_s": 42.6752,
+        "raw_s": [
+          33.3036,
+          32.5897,
+          43.3842,
+          31.6134,
+          39.839
+        ]
+      }
+    }
+  },
+  "degraded_cases_top5": [
+    {
+      "id": "EVAL-B09",
+      "node_id": "M6-02",
+      "category": "boundary",
+      "gold_total_score": 57,
+      "baseline_score": 50,
+      "after_score": 30,
+      "error_delta": 20.0,
+      "baseline_flaw_hit": true,
+      "after_flaw_hit": false,
+      "gold_flaw": "混淆了性格反差与「人设与战斗机制严重割裂」造成的体验出戏",
+      "baseline_flaw": "把「反差」当作万能公式，只做设定层面的反转，没有建立叙事—机制的因果自洽，反而正落入「剧情战神进队数值垫底」的体验割裂误区。",
+      "after_flaw": "未理解功能分工必须与叙事设定一致，反而把剧情与玩法割裂（剧情战神进队数值垫底）当成“印象深刻”，忽视玩家信任崩塌与体验割裂的副作用。"
+    },
+    {
+      "id": "EVAL-B06",
+      "node_id": "M5-02",
+      "category": "boundary",
+      "gold_total_score": 59,
+      "baseline_score": 24,
+      "after_score": 19,
+      "error_delta": 5.0,
+      "baseline_flaw_hit": true,
+      "after_flaw_hit": false,
+      "gold_flaw": "未分析活动退场后的巨大心理落差与长期经济通胀风险",
+      "baseline_flaw": "把「奖励越高越好」当作无条件规律，完全缺失目标单一性、通胀测算、防刷风控和活动后退场设计，反而落入了知识点列出的全部三个常见误区。",
+      "after_flaw": "把\"奖励越高越好、送十倍资源玩家最开心\"当作核心原理，全盘落入典型误区：既没有目标与阶梯奖励的设计，也完全没有防刷风控和活动后退场的意识，反而认为高投放只有正效果。"
+    },
+    {
+      "id": "EVAL-T03",
+      "node_id": "M1-02",
+      "category": "trap",
+      "gold_total_score": 44,
+      "baseline_score": 22,
+      "after_score": 19,
+      "error_delta": 3.0,
+      "baseline_flaw_hit": true,
+      "after_flaw_hit": false,
+      "gold_flaw": "严重陷阱：堆砌无专属「基本问题」的废案按钮，增加认知负担却零策略价值",
+      "baseline_flaw": "整段讲解实际是在复述常见误区本身：用按钮数量冒充内容量，未触及「基本问题—基本解法」的成对拆解，也没有区分深度（参数差异化）与广度（操作复合），反而用「菜品越多越满意」的错误类比为堆功能辩护。",
+      "after_flaw": "没有建立「问题（挑战）—解法（操作）」的成对关系，反而直接落进典型误区：把按钮/选项数量本身当作内容价值，认为即使平A能通全图，多出的按钮（弹反等）也「总归是好事」，因此完全没回答「弹反不配对应敌人攻击模式是否成立」。"
+    },
+    {
+      "id": "EVAL-N06",
+      "node_id": "M3-01",
+      "category": "normal",
+      "gold_total_score": 82,
+      "baseline_score": 76,
+      "after_score": 48,
+      "error_delta": 28.0,
+      "baseline_flaw_hit": false,
+      "after_flaw_hit": false,
+      "gold_flaw": "未说明同一玩家在不同生命周期阶段类型倾向会动态变化",
+      "baseline_flaw": "对「玩家分类模型（Bartle 模型）」的整体阐述可以更详细，建议补充具体游戏案例。",
+      "after_flaw": "只罗列四类玩家并做了零散对应，没有说清 Bartle 的两个维度（世界 vs 玩家、行动 vs 交互）及其设计含义，也没回答「为什么剧情收集型游戏加入强制抢资源 PVP 会被骂」这一核心因果——即把探索/成就玩家强行塞进高压竞争场景所导致的体验错配。"
+    },
+    {
+      "id": "EVAL-N08",
+      "node_id": "M4-01",
+      "category": "normal",
+      "gold_total_score": 83,
+      "baseline_score": 66,
+      "after_score": 49,
+      "error_delta": 17.0,
+      "baseline_flaw_hit": false,
+      "after_flaw_hit": false,
+      "gold_flaw": "未具体说明对比色在可交互物与背景分离上的使用规则",
+      "baseline_flaw": "把“引导线”和宜家地面箭头当作无文字引导范例，混淆了隐性环境引导与显性方向标记，且未说明节奏曲线与边界。",
+      "after_flaw": "只罗列了「光影、引导线、远景地标、安全屋」等名词，没有说清它们为何能起作用：光影对比如何形成视觉焦点并与地标共同引导视线，以及为什么连续高压会因缺少对比和释放而导致疲劳，而不是只给出「安全屋放松一下」的结论"
+    }
+  ]
+}
