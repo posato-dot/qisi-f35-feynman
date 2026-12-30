@@ -1,0 +1,30 @@
+=== F35 D6 Code-Freeze Regression Log ===
+UTC: 2026-12-30T03:40:30Z
+--- 1. Backend Unittest (strict ResourceWarning) ---
+/opt/spark/local/lib/python3.11/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_audit_30_item_dataset_clean (test_eval_harness.TestEvalMetricsAndHarness.test_audit_30_item_dataset_clean) ... ok
+test_cohens_kappa_and_qwk (test_eval_harness.TestEvalMetricsAndHarness.test_cohens_kappa_and_qwk) ... ok
+test_evaluate_mode_once_cloud_path_isolated (test_eval_harness.TestEvalMetricsAndHarness.test_evaluate_mode_once_cloud_path_isolated) ... ok
+test_flaw_match_and_ci95_and_percentile (test_eval_harness.TestEvalMetricsAndHarness.test_flaw_match_and_ci95_and_percentile) ... ok
+test_baseline_routes_untouched (test_feynman.TestFeynmanAPIRoutes.test_baseline_routes_untouched) ... ok
+test_full_3_round_session_fallback_report_and_progress (test_feynman.TestFeynmanAPIRoutes.test_full_3_round_session_fallback_report_and_progress) ... ok
+test_packs_and_sources_filtering (test_feynman.TestFeynmanAPIRoutes.test_packs_and_sources_filtering) ... ok
+test_cloud_llm_path_via_fake_gateway (test_feynman.TestFeynmanCoreLogic.test_cloud_llm_path_via_fake_gateway) ... ok
+test_rubric_validation_and_json_extract (test_feynman.TestFeynmanCoreLogic.test_rubric_validation_and_json_extract) ... ok
+test_update_user_streak_first_same_consecutive_and_reset (test_feynman.TestFeynmanCoreLogic.test_update_user_streak_first_same_consecutive_and_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.127s
+
+OK
+--- 2. Pack & Eval Dataset Schema Validation ---
+PACK_VALID (jsonschema): 18 nodes, 7 chapters, 6 badges, 7 sources
+EVAL_VALID: 30 items (dev=6, test=24, self_errors=5)
+--- 3. Baseline Offline Queue Regression ---
+PASS: 1. enqueue accepts valid item
+PASS: 2. enqueue deduplicates same client_id
+PASS: 3. enqueue rejects missing client_id
+PASS: 4. flush clears delivered items in order
+PASS: 5. flush retains failed items for retry
+RESULT: 5/5 passed
