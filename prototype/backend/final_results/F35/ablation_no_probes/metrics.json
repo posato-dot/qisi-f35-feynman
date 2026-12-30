@@ -1,0 +1,163 @@
+{
+  "mode": "ablation_no_probes",
+  "split": "test",
+  "generated_at": "2026-12-29T08:05:42.828548+00:00",
+  "is_cloud_llm_run": true,
+  "is_dry_run_fallback": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "flaw_detection_rate_ci95": {
+    "n": 3,
+    "mean": 0.6528,
+    "std": 0.1273,
+    "ci95_low": 0.3366,
+    "ci95_high": 0.969
+  },
+  "score_mae_ci95": {
+    "n": 3,
+    "mean": 18.833,
+    "std": 1.4416,
+    "ci95_low": 15.2517,
+    "ci95_high": 22.4143
+  },
+  "score_pearson_r_ci95": {
+    "n": 3,
+    "mean": 0.9251,
+    "std": 0.0091,
+    "ci95_low": 0.9024,
+    "ci95_high": 0.9478
+  },
+  "fallback_rate_mean": 0.0,
+  "latency_p50_s": 11.9234,
+  "latency_p95_s": 13.8665,
+  "avg_tokens_per_item": 1227.82,
+  "per_seed": [
+    {
+      "mode": "ablation_no_probes",
+      "seed": 42,
+      "total_items": 24,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "overall": {
+        "count": 24,
+        "flaw_detection_rate": 0.5417,
+        "score_mae": 20.333,
+        "dim_mae": {
+          "accuracy": 4.708,
+          "causality_and_boundary": 4.833,
+          "player_grounding": 5.25,
+          "clarity": 5.542
+        },
+        "score_pearson_r": 0.9264,
+        "latency_p50_s": 11.6914,
+        "latency_p95_s": 12.9645,
+        "avg_tokens": 1194.0
+      },
+      "cloud_only_isolated": {
+        "count": 24,
+        "flaw_detection_rate": 0.5417,
+        "score_mae": 20.333,
+        "dim_mae": {
+          "accuracy": 4.708,
+          "causality_and_boundary": 4.833,
+          "player_grounding": 5.25,
+          "clarity": 5.542
+        },
+        "score_pearson_r": 0.9264,
+        "latency_p50_s": 11.6914,
+        "latency_p95_s": 12.9645,
+        "avg_tokens": 1194.0
+      }
+    },
+    {
+      "mode": "ablation_no_probes",
+      "seed": 137,
+      "total_items": 24,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "overall": {
+        "count": 24,
+        "flaw_detection_rate": 0.625,
+        "score_mae": 17.458,
+        "dim_mae": {
+          "accuracy": 4.208,
+          "causality_and_boundary": 3.958,
+          "player_grounding": 4.458,
+          "clarity": 4.833
+        },
+        "score_pearson_r": 0.9154,
+        "latency_p50_s": 12.486,
+        "latency_p95_s": 14.1949,
+        "avg_tokens": 1266.08
+      },
+      "cloud_only_isolated": {
+        "count": 24,
+        "flaw_detection_rate": 0.625,
+        "score_mae": 17.458,
+        "dim_mae": {
+          "accuracy": 4.208,
+          "causality_and_boundary": 3.958,
+          "player_grounding": 4.458,
+          "clarity": 4.833
+        },
+        "score_pearson_r": 0.9154,
+        "latency_p50_s": 12.486,
+        "latency_p95_s": 14.1949,
+        "avg_tokens": 1266.08
+      }
+    },
+    {
+      "mode": "ablation_no_probes",
+      "seed": 2026,
+      "total_items": 24,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "overall": {
+        "count": 24,
+        "flaw_detection_rate": 0.7917,
+        "score_mae": 18.708,
+        "dim_mae": {
+          "accuracy": 4.625,
+          "causality_and_boundary": 4.333,
+          "player_grounding": 4.708,
+          "clarity": 5.042
+        },
+        "score_pearson_r": 0.9335,
+        "latency_p50_s": 11.599,
+        "latency_p95_s": 14.0508,
+        "avg_tokens": 1223.38
+      },
+      "cloud_only_isolated": {
+        "count": 24,
+        "flaw_detection_rate": 0.7917,
+        "score_mae": 18.708,
+        "dim_mae": {
+          "accuracy": 4.625,
+          "causality_and_boundary": 4.333,
+          "player_grounding": 4.708,
+          "clarity": 5.042
+        },
+        "score_pearson_r": 0.9335,
+        "latency_p50_s": 11.599,
+        "latency_p95_s": 14.0508,
+        "avg_tokens": 1223.38
+      }
+    }
+  ],
+  "dedicated_latency_benchmark": {
+    "runs": 5,
+    "item_id": "EVAL-N03",
+    "p50_s": 10.3899,
+    "p95_s": 11.8203,
+    "raw_s": [
+      10.3899,
+      12.0816,
+      10.0751,
+      10.7753,
+      9.155
+    ]
+  }
+}

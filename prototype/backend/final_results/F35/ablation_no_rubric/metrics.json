@@ -1,0 +1,163 @@
+{
+  "mode": "ablation_no_rubric",
+  "split": "test",
+  "generated_at": "2026-12-29T08:14:53.908116+00:00",
+  "is_cloud_llm_run": true,
+  "is_dry_run_fallback": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "flaw_detection_rate_ci95": {
+    "n": 3,
+    "mean": 0.1667,
+    "std": 0.0,
+    "ci95_low": 0.1667,
+    "ci95_high": 0.1667
+  },
+  "score_mae_ci95": {
+    "n": 3,
+    "mean": 17.1387,
+    "std": 2.7335,
+    "ci95_low": 10.3478,
+    "ci95_high": 23.9295
+  },
+  "score_pearson_r_ci95": {
+    "n": 3,
+    "mean": 0.2078,
+    "std": 0.208,
+    "ci95_low": -0.309,
+    "ci95_high": 0.7247
+  },
+  "fallback_rate_mean": 0.1945,
+  "latency_p50_s": 37.4475,
+  "latency_p95_s": 45.4582,
+  "avg_tokens_per_item": 3094.93,
+  "per_seed": [
+    {
+      "mode": "ablation_no_rubric",
+      "seed": 42,
+      "total_items": 24,
+      "fallback_count": 4,
+      "fallback_rate": 0.1667,
+      "overall": {
+        "count": 24,
+        "flaw_detection_rate": 0.1667,
+        "score_mae": 19.458,
+        "dim_mae": {
+          "accuracy": 5.792,
+          "causality_and_boundary": 5.208,
+          "player_grounding": 5.375,
+          "clarity": 4.5
+        },
+        "score_pearson_r": 0.0467,
+        "latency_p50_s": 37.7077,
+        "latency_p95_s": 44.9184,
+        "avg_tokens": 3263.38
+      },
+      "cloud_only_isolated": {
+        "count": 20,
+        "flaw_detection_rate": 0.2,
+        "score_mae": 18.1,
+        "dim_mae": {
+          "accuracy": 5.3,
+          "causality_and_boundary": 4.5,
+          "player_grounding": 5.05,
+          "clarity": 4.85
+        },
+        "score_pearson_r": 0.2548,
+        "latency_p50_s": 37.993,
+        "latency_p95_s": 45.7636,
+        "avg_tokens": 3283.65
+      }
+    },
+    {
+      "mode": "ablation_no_rubric",
+      "seed": 137,
+      "total_items": 24,
+      "fallback_count": 4,
+      "fallback_rate": 0.1667,
+      "overall": {
+        "count": 24,
+        "flaw_detection_rate": 0.1667,
+        "score_mae": 17.833,
+        "dim_mae": {
+          "accuracy": 5.292,
+          "causality_and_boundary": 4.667,
+          "player_grounding": 4.833,
+          "clarity": 3.792
+        },
+        "score_pearson_r": 0.1341,
+        "latency_p50_s": 36.8549,
+        "latency_p95_s": 42.4304,
+        "avg_tokens": 2930.5
+      },
+      "cloud_only_isolated": {
+        "count": 20,
+        "flaw_detection_rate": 0.15,
+        "score_mae": 16.35,
+        "dim_mae": {
+          "accuracy": 4.9,
+          "causality_and_boundary": 3.75,
+          "player_grounding": 4.4,
+          "clarity": 4.2
+        },
+        "score_pearson_r": 0.3493,
+        "latency_p50_s": 36.8327,
+        "latency_p95_s": 41.2044,
+        "avg_tokens": 2906.15
+      }
+    },
+    {
+      "mode": "ablation_no_rubric",
+      "seed": 2026,
+      "total_items": 24,
+      "fallback_count": 6,
+      "fallback_rate": 0.25,
+      "overall": {
+        "count": 24,
+        "flaw_detection_rate": 0.1667,
+        "score_mae": 14.125,
+        "dim_mae": {
+          "accuracy": 4.458,
+          "causality_and_boundary": 3.958,
+          "player_grounding": 4.125,
+          "clarity": 3.833
+        },
+        "score_pearson_r": 0.4427,
+        "latency_p50_s": 38.014,
+        "latency_p95_s": 59.7884,
+        "avg_tokens": 3090.92
+      },
+      "cloud_only_isolated": {
+        "count": 18,
+        "flaw_detection_rate": 0.2222,
+        "score_mae": 15.333,
+        "dim_mae": {
+          "accuracy": 4.778,
+          "causality_and_boundary": 4.333,
+          "player_grounding": 4.722,
+          "clarity": 4.167
+        },
+        "score_pearson_r": 0.1433,
+        "latency_p50_s": 38.014,
+        "latency_p95_s": 47.4938,
+        "avg_tokens": 3096.83
+      }
+    }
+  ],
+  "dedicated_latency_benchmark": {
+    "runs": 5,
+    "item_id": "EVAL-N03",
+    "p50_s": 33.3036,
+    "p95_s": 42.6752,
+    "raw_s": [
+      33.3036,
+      32.5897,
+      43.3842,
+      31.6134,
+      39.839
+    ]
+  }
+}

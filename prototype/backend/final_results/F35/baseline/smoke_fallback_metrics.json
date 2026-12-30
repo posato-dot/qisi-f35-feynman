@@ -1,0 +1,82 @@
+{
+  "mode": "baseline",
+  "split": "test",
+  "generated_at": "2026-12-28T06:07:47.064847+00:00",
+  "is_cloud_llm_run": false,
+  "is_dry_run_fallback": true,
+  "seeds": [
+    42
+  ],
+  "flaw_detection_rate_ci95": {
+    "n": 1,
+    "mean": 0.0833,
+    "std": 0.0,
+    "ci95_low": 0.0833,
+    "ci95_high": 0.0833
+  },
+  "score_mae_ci95": {
+    "n": 1,
+    "mean": 19.208,
+    "std": 0.0,
+    "ci95_low": 19.208,
+    "ci95_high": 19.208
+  },
+  "score_pearson_r_ci95": {
+    "n": 1,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_low": 0.0,
+    "ci95_high": 0.0
+  },
+  "fallback_rate_mean": 1.0,
+  "latency_p50_s": 0.0,
+  "latency_p95_s": 0.0,
+  "avg_tokens_per_item": 0.0,
+  "per_seed": [
+    {
+      "mode": "baseline",
+      "seed": 42,
+      "total_items": 24,
+      "fallback_count": 24,
+      "fallback_rate": 1.0,
+      "overall": {
+        "count": 24,
+        "flaw_detection_rate": 0.0833,
+        "score_mae": 19.208,
+        "dim_mae": {
+          "accuracy": 6.0,
+          "causality_and_boundary": 6.5,
+          "player_grounding": 5.125,
+          "clarity": 2.5
+        },
+        "score_pearson_r": 0.0,
+        "latency_p50_s": 0.0,
+        "latency_p95_s": 0.0,
+        "avg_tokens": 0.0
+      },
+      "cloud_only_isolated": {
+        "count": 0,
+        "flaw_detection_rate": null,
+        "score_mae": null,
+        "dim_mae": {},
+        "score_pearson_r": null,
+        "latency_p50_s": null,
+        "latency_p95_s": null,
+        "avg_tokens": null
+      }
+    }
+  ],
+  "dedicated_latency_benchmark": {
+    "runs": 5,
+    "item_id": "EVAL-N03",
+    "p50_s": 0.0,
+    "p95_s": 0.0,
+    "raw_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "mode": "after",
+  "split": "test",
+  "generated_at": "2026-12-29T08:00:48.685402+00:00",
+  "is_cloud_llm_run": true,
+  "is_dry_run_fallback": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "flaw_detection_rate_ci95": {
+    "n": 3,
+    "mean": 0.6111,
+    "std": 0.0867,
+    "ci95_low": 0.3957,
+    "ci95_high": 0.8265
+  },
+  "score_mae_ci95": {
+    "n": 3,
+    "mean": 28.875,
+    "std": 0.5462,
+    "ci95_low": 27.5179,
+    "ci95_high": 30.2321
+  },
+  "score_pearson_r_ci95": {
+    "n": 3,
+    "mean": 0.8932,
+    "std": 0.0242,
+    "ci95_low": 0.8331,
+    "ci95_high": 0.9533
+  },
+  "fallback_rate_mean": 0.0833,
+  "latency_p50_s": 35.5982,
+  "latency_p95_s": 435.5356,
+  "avg_tokens_per_item": 2872.31,
+  "per_seed": [
+    {
+      "mode": "after",
+      "seed": 42,
+      "total_items": 24,
+      "fallback_count": 6,
+      "fallback_rate": 0.25,
+      "overall": {
+        "count": 24,
+        "flaw_detection_rate": 0.5417,
+        "score_mae": 28.292,
+        "dim_mae": {
+          "accuracy": 5.833,
+          "causality_and_boundary": 5.708,
+          "player_grounding": 7.208,
+          "clarity": 9.542
+        },
+        "score_pearson_r": 0.8785,
+        "latency_p50_s": 40.227,
+        "latency_p95_s": 436.2558,
+        "avg_tokens": 2620.71
+      },
+      "cloud_only_isolated": {
+        "count": 18,
+        "flaw_detection_rate": 0.5556,
+        "score_mae": 29.0,
+        "dim_mae": {
+          "accuracy": 5.667,
+          "causality_and_boundary": 5.556,
+          "player_grounding": 7.278,
+          "clarity": 10.5
+        },
+        "score_pearson_r": 0.7553,
+        "latency_p50_s": 38.9014,
+        "latency_p95_s": 52.1039,
+        "avg_tokens": 2984.67
+      }
+    },
+    {
+      "mode": "after",
+      "seed": 137,
+      "total_items": 24,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "overall": {
+        "count": 24,
+        "flaw_detection_rate": 0.5833,
+        "score_mae": 28.958,
+        "dim_mae": {
+          "accuracy": 5.875,
+          "causality_and_boundary": 6.125,
+          "player_grounding": 7.333,
+          "clarity": 9.625
+        },
+        "score_pearson_r": 0.88,
+        "latency_p50_s": 35.0562,
+        "latency_p95_s": 45.5642,
+        "avg_tokens": 3124.67
+      },
+      "cloud_only_isolated": {
+        "count": 24,
+        "flaw_detection_rate": 0.5833,
+        "score_mae": 28.958,
+        "dim_mae": {
+          "accuracy": 5.875,
+          "causality_and_boundary": 6.125,
+          "player_grounding": 7.333,
+          "clarity": 9.625
+        },
+        "score_pearson_r": 0.88,
+        "latency_p50_s": 35.0562,
+        "latency_p95_s": 45.5642,
+        "avg_tokens": 3124.67
+      }
+    },
+    {
+      "mode": "after",
+      "seed": 2026,
+      "total_items": 24,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "overall": {
+        "count": 24,
+        "flaw_detection_rate": 0.7083,
+        "score_mae": 29.375,
+        "dim_mae": {
+          "accuracy": 6.0,
+          "causality_and_boundary": 5.958,
+          "player_grounding": 7.583,
+          "clarity": 9.833
+        },
+        "score_pearson_r": 0.9211,
+        "latency_p50_s": 32.7975,
+        "latency_p95_s": 36.2967,
+        "avg_tokens": 2871.54
+      },
+      "cloud_only_isolated": {
+        "count": 24,
+        "flaw_detection_rate": 0.7083,
+        "score_mae": 29.375,
+        "dim_mae": {
+          "accuracy": 6.0,
+          "causality_and_boundary": 5.958,
+          "player_grounding": 7.583,
+          "clarity": 9.833
+        },
+        "score_pearson_r": 0.9211,
+        "latency_p50_s": 32.7975,
+        "latency_p95_s": 36.2967,
+        "avg_tokens": 2871.54
+      }
+    }
+  ],
+  "dedicated_latency_benchmark": {
+    "runs": 5,
+    "item_id": "EVAL-N03",
+    "p50_s": 27.3566,
+    "p95_s": 33.0406,
+    "raw_s": [
+      27.3566,
+      29.6879,
+      26.374,
+      33.8788,
+      26.7576
+    ]
+  }
+}
