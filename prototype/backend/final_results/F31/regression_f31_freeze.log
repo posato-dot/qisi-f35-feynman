@@ -1,0 +1,33 @@
+=== F31 FREEZE REGRESSION LOG ===
+--- 1. Backend Unit & Integration Tests ---
+/opt/spark/local/lib/python3.11/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_01_baseline_routes_untouched (test_f31_wrong_rush.TestF31WrongRush.test_01_baseline_routes_untouched) ... ok
+test_02_bank_audit_30_items_balanced (test_f31_wrong_rush.TestF31WrongRush.test_02_bank_audit_30_items_balanced) ... ok
+test_03_risk_sorting_puts_high_risk_in_stage_0 (test_f31_wrong_rush.TestF31WrongRush.test_03_risk_sorting_puts_high_risk_in_stage_0) ... ok
+test_04_three_streak_unlock_and_wrong_reset_and_writeback (test_f31_wrong_rush.TestF31WrongRush.test_04_three_streak_unlock_and_wrong_reset_and_writeback) ... ok
+test_05_mini_stage_anti_deadlock_and_zero_wrongs (test_f31_wrong_rush.TestF31WrongRush.test_05_mini_stage_anti_deadlock_and_zero_wrongs) ... ok
+test_06_idempotent_replay_50_times_consistent (test_f31_wrong_rush.TestF31WrongRush.test_06_idempotent_replay_50_times_consistent) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.332s
+
+OK
+--- 2. Baseline Offline Queue Regression ---
+PASS: 1. enqueue accepts valid item
+PASS: 2. enqueue deduplicates same client_id
+PASS: 3. enqueue rejects missing client_id
+PASS: 4. flush clears delivered items in order
+PASS: 5. flush retains failed items for retry
+RESULT: 5/5 passed
+--- 3. FastAPI /app/ Static Mount Verification ---
+FRONTEND_APP_SERVED: HTTP 200, len= 6272
+--- 4. Controlled Experiment Re-run ---
+/opt/spark/local/lib/python3.11/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+=== F31 CONTROLLED EXPERIMENT COMPLETE ===
+baseline               | false_mastery=34.77% (±0.34%) | high_risk_cov=  0.0% | true_pass= 91.7% | avg_attempts= 30.0
+f31_full               | false_mastery= 8.26% (±1.77%) | high_risk_cov=100.0% | true_pass= 36.1% | avg_attempts= 18.6
+ablation_no_streak     | false_mastery=35.24% (±0.36%) | high_risk_cov=100.0% | true_pass= 92.9% | avg_attempts= 30.0
+ablation_no_risk_sort  | false_mastery=10.71% (±1.11%) | high_risk_cov=  0.0% | true_pass= 39.2% | avg_attempts= 18.9
+API BENCH              | P50=5.667ms | P95=7.735ms | replay_blocked=100.0% | db_reconciled=100.0%

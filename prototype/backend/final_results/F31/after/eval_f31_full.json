@@ -1,0 +1,386 @@
+{
+  "generated_at": "2026-12-31T08:12:19.287545+00:00",
+  "bank_id": "f31_game_cs_wrong_bank_v1",
+  "bank_size": 30,
+  "modes": {
+    "baseline": {
+      "mode": "baseline",
+      "seeds": [
+        42,
+        137,
+        2026
+      ],
+      "learners_per_seed": 30,
+      "false_mastery_rate_pct_mean": 34.77,
+      "false_mastery_rate_pct_ci95": 0.34,
+      "high_risk_coverage_pct": 0.0,
+      "true_mastery_pass_pct_mean": 91.68,
+      "avg_attempts_mean": 30.0,
+      "per_seed": [
+        {
+          "mode": "baseline",
+          "seed": 42,
+          "num_learners": 30,
+          "false_mastery_rate": 0.3488,
+          "false_mastery_prevention_rate": 0.6512,
+          "high_risk_stage_coverage": 0.0,
+          "true_mastery_pass_rate": 0.9053,
+          "avg_attempts_per_learner": 30.0,
+          "sample_failure_cases": []
+        },
+        {
+          "mode": "baseline",
+          "seed": 137,
+          "num_learners": 30,
+          "false_mastery_rate": 0.3443,
+          "false_mastery_prevention_rate": 0.6557,
+          "high_risk_stage_coverage": 0.0,
+          "true_mastery_pass_rate": 0.943,
+          "avg_attempts_per_learner": 30.0,
+          "sample_failure_cases": []
+        },
+        {
+          "mode": "baseline",
+          "seed": 2026,
+          "num_learners": 30,
+          "false_mastery_rate": 0.3499,
+          "false_mastery_prevention_rate": 0.6501,
+          "high_risk_stage_coverage": 0.0,
+          "true_mastery_pass_rate": 0.902,
+          "avg_attempts_per_learner": 30.0,
+          "sample_failure_cases": []
+        }
+      ]
+    },
+    "f31_full": {
+      "mode": "f31_full",
+      "seeds": [
+        42,
+        137,
+        2026
+      ],
+      "learners_per_seed": 30,
+      "false_mastery_rate_pct_mean": 8.26,
+      "false_mastery_rate_pct_ci95": 1.77,
+      "high_risk_coverage_pct": 100.0,
+      "true_mastery_pass_pct_mean": 36.06,
+      "avg_attempts_mean": 18.55,
+      "per_seed": [
+        {
+          "mode": "f31_full",
+          "seed": 42,
+          "num_learners": 30,
+          "false_mastery_rate": 0.0901,
+          "false_mastery_prevention_rate": 0.9099,
+          "high_risk_stage_coverage": 1.0,
+          "true_mastery_pass_rate": 0.3942,
+          "avg_attempts_per_learner": 18.43,
+          "sample_failure_cases": [
+            {
+              "learner_idx": 1,
+              "ability": 0.27,
+              "stage_index": 9,
+              "stage_title": "第 10 关 · 进阶冲刺",
+              "failed_on_item": "W07",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 2,
+              "ability": 0.29,
+              "stage_index": 7,
+              "stage_title": "第 8 关 · 进阶冲刺",
+              "failed_on_item": "W03",
+              "truly_mastered_in_stage": 3,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 6,
+              "ability": 0.37,
+              "stage_index": 7,
+              "stage_title": "第 8 关 · 进阶冲刺",
+              "failed_on_item": "W04",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            }
+          ]
+        },
+        {
+          "mode": "f31_full",
+          "seed": 137,
+          "num_learners": 30,
+          "false_mastery_rate": 0.0931,
+          "false_mastery_prevention_rate": 0.9069,
+          "high_risk_stage_coverage": 1.0,
+          "true_mastery_pass_rate": 0.3665,
+          "avg_attempts_per_learner": 19.03,
+          "sample_failure_cases": [
+            {
+              "learner_idx": 0,
+              "ability": 0.25,
+              "stage_index": 0,
+              "stage_title": "第一关 · 止血突围",
+              "failed_on_item": "W28",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 2,
+              "ability": 0.29,
+              "stage_index": 3,
+              "stage_title": "第四关 · 稳态巩固",
+              "failed_on_item": "W19",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 3,
+              "ability": 0.31,
+              "stage_index": 3,
+              "stage_title": "第四关 · 稳态巩固",
+              "failed_on_item": "W19",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            }
+          ]
+        },
+        {
+          "mode": "f31_full",
+          "seed": 2026,
+          "num_learners": 30,
+          "false_mastery_rate": 0.0646,
+          "false_mastery_prevention_rate": 0.9354,
+          "high_risk_stage_coverage": 1.0,
+          "true_mastery_pass_rate": 0.3212,
+          "avg_attempts_per_learner": 18.2,
+          "sample_failure_cases": [
+            {
+              "learner_idx": 2,
+              "ability": 0.29,
+              "stage_index": 1,
+              "stage_title": "第二关 · 边界破冰",
+              "failed_on_item": "W22",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 2,
+              "ability": 0.29,
+              "stage_index": 5,
+              "stage_title": "第 6 关 · 进阶冲刺",
+              "failed_on_item": "W25",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 3,
+              "ability": 0.31,
+              "stage_index": 3,
+              "stage_title": "第四关 · 稳态巩固",
+              "failed_on_item": "W19",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            }
+          ]
+        }
+      ]
+    },
+    "ablation_no_streak": {
+      "mode": "ablation_no_streak",
+      "seeds": [
+        42,
+        137,
+        2026
+      ],
+      "learners_per_seed": 30,
+      "false_mastery_rate_pct_mean": 35.24,
+      "false_mastery_rate_pct_ci95": 0.36,
+      "high_risk_coverage_pct": 100.0,
+      "true_mastery_pass_pct_mean": 92.92,
+      "avg_attempts_mean": 30.0,
+      "per_seed": [
+        {
+          "mode": "ablation_no_streak",
+          "seed": 42,
+          "num_learners": 30,
+          "false_mastery_rate": 0.3559,
+          "false_mastery_prevention_rate": 0.6441,
+          "high_risk_stage_coverage": 1.0,
+          "true_mastery_pass_rate": 0.9231,
+          "avg_attempts_per_learner": 30.0,
+          "sample_failure_cases": []
+        },
+        {
+          "mode": "ablation_no_streak",
+          "seed": 137,
+          "num_learners": 30,
+          "false_mastery_rate": 0.3497,
+          "false_mastery_prevention_rate": 0.6503,
+          "high_risk_stage_coverage": 1.0,
+          "true_mastery_pass_rate": 0.9402,
+          "avg_attempts_per_learner": 30.0,
+          "sample_failure_cases": []
+        },
+        {
+          "mode": "ablation_no_streak",
+          "seed": 2026,
+          "num_learners": 30,
+          "false_mastery_rate": 0.3517,
+          "false_mastery_prevention_rate": 0.6483,
+          "high_risk_stage_coverage": 1.0,
+          "true_mastery_pass_rate": 0.9244,
+          "avg_attempts_per_learner": 30.0,
+          "sample_failure_cases": []
+        }
+      ]
+    },
+    "ablation_no_risk_sort": {
+      "mode": "ablation_no_risk_sort",
+      "seeds": [
+        42,
+        137,
+        2026
+      ],
+      "learners_per_seed": 30,
+      "false_mastery_rate_pct_mean": 10.71,
+      "false_mastery_rate_pct_ci95": 1.11,
+      "high_risk_coverage_pct": 0.0,
+      "true_mastery_pass_pct_mean": 39.22,
+      "avg_attempts_mean": 18.89,
+      "per_seed": [
+        {
+          "mode": "ablation_no_risk_sort",
+          "seed": 42,
+          "num_learners": 30,
+          "false_mastery_rate": 0.1146,
+          "false_mastery_prevention_rate": 0.8854,
+          "high_risk_stage_coverage": 0.0,
+          "true_mastery_pass_rate": 0.3904,
+          "avg_attempts_per_learner": 18.87,
+          "sample_failure_cases": [
+            {
+              "learner_idx": 5,
+              "ability": 0.35,
+              "stage_index": 1,
+              "stage_title": "第二关 · 边界破冰",
+              "failed_on_item": "W06",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 7,
+              "ability": 0.39,
+              "stage_index": 6,
+              "stage_title": "第 7 关 · 进阶冲刺",
+              "failed_on_item": "W19",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 8,
+              "ability": 0.42,
+              "stage_index": 2,
+              "stage_title": "第三关 · 陷阱排雷",
+              "failed_on_item": "W09",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            }
+          ]
+        },
+        {
+          "mode": "ablation_no_risk_sort",
+          "seed": 137,
+          "num_learners": 30,
+          "false_mastery_rate": 0.096,
+          "false_mastery_prevention_rate": 0.904,
+          "high_risk_stage_coverage": 0.0,
+          "true_mastery_pass_rate": 0.3994,
+          "avg_attempts_per_learner": 19.27,
+          "sample_failure_cases": [
+            {
+              "learner_idx": 3,
+              "ability": 0.31,
+              "stage_index": 3,
+              "stage_title": "第四关 · 稳态巩固",
+              "failed_on_item": "W11",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 4,
+              "ability": 0.33,
+              "stage_index": 8,
+              "stage_title": "第 9 关 · 进阶冲刺",
+              "failed_on_item": "W27",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 5,
+              "ability": 0.35,
+              "stage_index": 3,
+              "stage_title": "第四关 · 稳态巩固",
+              "failed_on_item": "W11",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            }
+          ]
+        },
+        {
+          "mode": "ablation_no_risk_sort",
+          "seed": 2026,
+          "num_learners": 30,
+          "false_mastery_rate": 0.1107,
+          "false_mastery_prevention_rate": 0.8893,
+          "high_risk_stage_coverage": 0.0,
+          "true_mastery_pass_rate": 0.3869,
+          "avg_attempts_per_learner": 18.53,
+          "sample_failure_cases": [
+            {
+              "learner_idx": 2,
+              "ability": 0.29,
+              "stage_index": 9,
+              "stage_title": "第 10 关 · 进阶冲刺",
+              "failed_on_item": "W28",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 3,
+              "ability": 0.31,
+              "stage_index": 6,
+              "stage_title": "第 7 关 · 进阶冲刺",
+              "failed_on_item": "W21",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            },
+            {
+              "learner_idx": 7,
+              "ability": 0.39,
+              "stage_index": 0,
+              "stage_title": "第一关 · 止血突围",
+              "failed_on_item": "W03",
+              "truly_mastered_in_stage": 2,
+              "reason": "本关已有 2 道真掌握错题，但因第 3 题未掌握导致 3 连击中断，该关全部 3 题延迟回写（严格门槛对真掌握题的连带拦截代价）"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "api_benchmark": {
+    "latency_runs": 5,
+    "from_wrongs_latencies_ms": [
+      8.208,
+      5.842,
+      5.667,
+      5.529,
+      5.141
+    ],
+    "p50_ms": 5.667,
+    "p95_ms": 7.735,
+    "replay_count": 50,
+    "duplicate_blocked_rate": 1.0,
+    "db_reconciliation_rate": 1.0
+  }
+}

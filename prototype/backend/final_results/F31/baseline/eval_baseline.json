@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-31T08:12:19.287545+00:00",
+  "bank_id": "f31_game_cs_wrong_bank_v1",
+  "bank_size": 30,
+  "summary": {
+    "mode": "baseline",
+    "seeds": [
+      42,
+      137,
+      2026
+    ],
+    "learners_per_seed": 30,
+    "false_mastery_rate_pct_mean": 34.77,
+    "false_mastery_rate_pct_ci95": 0.34,
+    "high_risk_coverage_pct": 0.0,
+    "true_mastery_pass_pct_mean": 91.68,
+    "avg_attempts_mean": 30.0,
+    "per_seed": [
+      {
+        "mode": "baseline",
+        "seed": 42,
+        "num_learners": 30,
+        "false_mastery_rate": 0.3488,
+        "false_mastery_prevention_rate": 0.6512,
+        "high_risk_stage_coverage": 0.0,
+        "true_mastery_pass_rate": 0.9053,
+        "avg_attempts_per_learner": 30.0,
+        "sample_failure_cases": []
+      },
+      {
+        "mode": "baseline",
+        "seed": 137,
+        "num_learners": 30,
+        "false_mastery_rate": 0.3443,
+        "false_mastery_prevention_rate": 0.6557,
+        "high_risk_stage_coverage": 0.0,
+        "true_mastery_pass_rate": 0.943,
+        "avg_attempts_per_learner": 30.0,
+        "sample_failure_cases": []
+      },
+      {
+        "mode": "baseline",
+        "seed": 2026,
+        "num_learners": 30,
+        "false_mastery_rate": 0.3499,
+        "false_mastery_prevention_rate": 0.6501,
+        "high_risk_stage_coverage": 0.0,
+        "true_mastery_pass_rate": 0.902,
+        "avg_attempts_per_learner": 30.0,
+        "sample_failure_cases": []
+      }
+    ]
+  }
+}

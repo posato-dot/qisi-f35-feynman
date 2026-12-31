@@ -1,0 +1,547 @@
+{
+  "bank_id": "f31_game_cs_wrong_bank_v1",
+  "version": "1.0.0",
+  "description": "30-item wrong-answer bank for F31 Quiz Rush (10 normal, 10 boundary, 10 trap; 5 real self-error items).",
+  "items": [
+    {
+      "item_id": "W01",
+      "topic": "核心循环",
+      "category": "normal",
+      "difficulty": 1,
+      "wrong_count": 5,
+      "days_since_wrong": 14,
+      "is_self_error": true,
+      "stem": "游戏设计中，构成最小可玩「核心循环（Core Loop）」的三个基本环节依次是？",
+      "options": [
+        "A. 行动（Action）→ 反馈与奖励（Reward）→ 升级或扩展（Progression）",
+        "B. 登录（Login）→ 充值（Pay）→ 分享（Share）",
+        "C. 建模（Model）→ 渲染（Render）→ 打包（Build）",
+        "D. 剧情（Story）→ 过场（Cutscene）→ 结局（Ending）"
+      ],
+      "answer": "A",
+      "explanation": "核心循环是玩家每分钟重复体验的行为闭环：发起操作/挑战、获得即时反馈与资源、再用资源强化能力进入下一轮挑战。"
+    },
+    {
+      "item_id": "W02",
+      "topic": "核心循环",
+      "category": "normal",
+      "difficulty": 1,
+      "wrong_count": 2,
+      "days_since_wrong": 4,
+      "is_self_error": false,
+      "stem": "在动作游戏中，「输入缓冲（Input Buffering）」的主要目的是什么？",
+      "options": [
+        "A. 故意增加网络延迟以同步服务器",
+        "B. 在前一动作收招结束前几帧提前记录玩家按键，使衔接更顺滑",
+        "C. 屏蔽玩家在受击期间的所有输入",
+        "D. 将手柄按键自动映射为键盘快捷键"
+      ],
+      "answer": "B",
+      "explanation": "输入缓冲允许系统在当前动作尚未完全结束前的短暂窗口内缓存下一次按键指令，在收招完成瞬间立即触发，大幅改善手感。"
+    },
+    {
+      "item_id": "W03",
+      "topic": "数值与经济",
+      "category": "normal",
+      "difficulty": 1,
+      "wrong_count": 4,
+      "days_since_wrong": 11,
+      "is_self_error": false,
+      "stem": "在 RPG 伤害公式中，防御力采用减伤率公式 D / (D + K) 相比直接「攻击力 - 防御力」的主要优势是？",
+      "options": [
+        "A. 计算速度更快，不需要除法",
+        "B. 不会出现防御力略高于攻击力时伤害骤降为 0 的断崖效应",
+        "C. 可以让防御力无限堆叠到 100% 免疫伤害",
+        "D. 完全消除了暴击属性的收益"
+      ],
+      "answer": "B",
+      "explanation": "非线性减伤率公式随防御力平滑递减边际收益，避免了线性减法公式中破防阈值附近伤害剧烈波动或归零的问题。"
+    },
+    {
+      "item_id": "W04",
+      "topic": "数值与经济",
+      "category": "normal",
+      "difficulty": 2,
+      "wrong_count": 3,
+      "days_since_wrong": 8,
+      "is_self_error": false,
+      "stem": "在长期运营的游戏经济系统中，「货币回收口（Sink）」缺失最直接导致的后果是？",
+      "options": [
+        "A. 通货紧缩，玩家买不起基础道具",
+        "B. 通货膨胀，游戏内货币持续贬值、物价飙升",
+        "C. 服务器并发连接数骤降",
+        "D. 新手引导任务无法触发"
+      ],
+      "answer": "B",
+      "explanation": "若只有产出（Faucet）而缺少维修、强化、手续费等回收口（Sink），流通货币总量持续膨胀，最终导致经济失衡。"
+    },
+    {
+      "item_id": "W05",
+      "topic": "关卡与节奏",
+      "category": "normal",
+      "difficulty": 1,
+      "wrong_count": 2,
+      "days_since_wrong": 3,
+      "is_self_error": false,
+      "stem": "平台跳跃游戏中的「土狼时间（Coyote Time）」指的是？",
+      "options": [
+        "A. 敌人发现玩家后的巡逻等待时间",
+        "B. 角色离开平台边缘后的极短窗口内仍允许成功起跳",
+        "C. 角色落地后强制硬直无法移动的时间",
+        "D. 关卡加载界面的动画持续时间"
+      ],
+      "answer": "B",
+      "explanation": "土狼时间通常为 80–120ms，容忍玩家在踏出平台边缘瞬间才按下跳跃键，显著减少「明明按了跳却掉下去」的挫败感。"
+    },
+    {
+      "item_id": "W06",
+      "topic": "关卡与节奏",
+      "category": "normal",
+      "difficulty": 2,
+      "wrong_count": 4,
+      "days_since_wrong": 16,
+      "is_self_error": false,
+      "stem": "心流理论（Flow）在关卡难度曲线设计中的核心启示是？",
+      "options": [
+        "A. 关卡难度应始终保持极低，确保零失败",
+        "B. 挑战难度应随玩家技能成长呈波浪式匹配，避免长期焦虑或无聊",
+        "C. 第一关就应给出最高难度以筛选核心玩家",
+        "D. 所有关卡应使用完全相同的敌人配置"
+      ],
+      "answer": "B",
+      "explanation": "难度远高于技能会引发焦虑，远低于技能会引发无聊；通过张弛有度的波浪曲线让挑战贴合玩家成长节奏才能维持心流。"
+    },
+    {
+      "item_id": "W07",
+      "topic": "UI与交互",
+      "category": "normal",
+      "difficulty": 1,
+      "wrong_count": 1,
+      "days_since_wrong": 2,
+      "is_self_error": false,
+      "stem": "在 UI 交互中，遵循「菲茨定律（Fitts's Law）」提升高频按钮操作效率的正确做法是？",
+      "options": [
+        "A. 缩小按钮面积并放在屏幕最偏僻的角落",
+        "B. 增大目标点击区域，或将其放在光标/拇指自然可达的近距离区域",
+        "C. 将所有按钮改为纯文字且去掉边框",
+        "D. 每次点击后随机改变按钮位置"
+      ],
+      "answer": "B",
+      "explanation": "菲茨定律指出移动到目标的时间与距离成正比、与目标宽度成反比，因此高频操作应近距离且具有足够大的热区。"
+    },
+    {
+      "item_id": "W08",
+      "topic": "UI与交互",
+      "category": "normal",
+      "difficulty": 2,
+      "wrong_count": 3,
+      "days_since_wrong": 9,
+      "is_self_error": false,
+      "stem": "Web 无障碍设计中，适配 `prefers-reduced-motion: reduce` 媒体查询的作用是？",
+      "options": [
+        "A. 自动调低网页背景音乐音量",
+        "B. 当用户系统开启「减弱动态效果」时，关闭或简化剧烈位移动画",
+        "C. 强制网页以黑白灰度模式渲染",
+        "D. 禁用所有鼠标悬停样式"
+      ],
+      "answer": "B",
+      "explanation": "部分用户对前庭刺激敏感，尊重 prefers-reduced-motion 可以在保留功能反馈的同时关闭晃动、缩放等可能引发不适的动效。"
+    },
+    {
+      "item_id": "W09",
+      "topic": "工程与数据",
+      "category": "normal",
+      "difficulty": 1,
+      "wrong_count": 2,
+      "days_since_wrong": 5,
+      "is_self_error": false,
+      "stem": "在 REST API 设计中，给提交接口引入 `client_id` 唯一键的主要工程价值是？",
+      "options": [
+        "A. 替代 HTTPS 加密传输密码",
+        "B. 实现请求幂等性，防止弱网重试导致同一条答题记录被重复写入",
+        "C. 压缩 JSON 响应体大小",
+        "D. 自动对数据库表进行分库分表"
+      ],
+      "answer": "B",
+      "explanation": "离线队列或弱网重试会重复发送同一请求，服务端按 client_id 去重即可保证「最多生效一次」的幂等语义。"
+    },
+    {
+      "item_id": "W10",
+      "topic": "算法与学习科学",
+      "category": "normal",
+      "difficulty": 2,
+      "wrong_count": 5,
+      "days_since_wrong": 19,
+      "is_self_error": true,
+      "stem": "在学习科学中，相比反复通读教材，「提取练习（Retrieval Practice）」记忆保持效果更好的根本原因是？",
+      "options": [
+        "A. 提取练习耗费的时间更短",
+        "B. 主动从长时记忆中提取信息会强化检索路径，并暴露「看懂了但讲不出」的盲区",
+        "C. 提取练习不需要理解概念本身的逻辑",
+        "D. 只有选择题才属于提取练习"
+      ],
+      "answer": "B",
+      "explanation": "测试效应表明，主动回忆和输出比被动重读更能巩固记忆痕迹，且能提供真实的元认知反馈。"
+    },
+    {
+      "item_id": "W11",
+      "topic": "核心循环",
+      "category": "boundary",
+      "difficulty": 2,
+      "wrong_count": 4,
+      "days_since_wrong": 12,
+      "is_self_error": false,
+      "stem": "当一款单局时长仅 90 秒的超休闲游戏强行套用重度 MMORPG 的 30 分钟新手剧情引导时，最先崩坏的指标通常是？",
+      "options": [
+        "A. 30 日老玩家付费率",
+        "B. 首日新手前 3 分钟完成率与次日留存",
+        "C. 游戏安装包纹理压缩比",
+        "D. 排行榜 SQL 索引命中率"
+      ],
+      "answer": "B",
+      "explanation": "超休闲游戏的核心诉求是 10 秒内进入核心循环获得爽感，冗长引导会在玩家体验到核心玩法前造成大量流失。"
+    },
+    {
+      "item_id": "W12",
+      "topic": "数值与经济",
+      "category": "boundary",
+      "difficulty": 2,
+      "wrong_count": 5,
+      "days_since_wrong": 21,
+      "is_self_error": true,
+      "stem": "在概率抽卡保底机制中，若「90 抽硬保底」与「第 74 抽起每抽概率线性递增的软保底」同时存在，综合出货期望抽数会如何变化？",
+      "options": [
+        "A. 仍严格等于基础概率的倒数，软保底不影响期望",
+        "B. 显著低于单纯 90 抽硬保底的期望，且出货分布会在 75–82 抽形成明显峰值",
+        "C. 会高于 90 抽",
+        "D. 会使第 1 抽到第 73 抽的基础概率变为 0"
+      ],
+      "answer": "B",
+      "explanation": "软保底提前拉高了尾段概率，使绝大多数玩家在硬保底前出货，从而拉低整体综合期望抽数并改善体验。"
+    },
+    {
+      "item_id": "W13",
+      "topic": "数值与经济",
+      "category": "boundary",
+      "difficulty": 3,
+      "wrong_count": 6,
+      "days_since_wrong": 25,
+      "is_self_error": false,
+      "stem": "当游戏内存在「玩家间自由交易行」且产金脚本泛滥时，单纯提高商店 NPC 道具售价（不增加交易税或绑定消耗）通常会产生什么边界问题？",
+      "options": [
+        "A. 彻底消灭打金工作室",
+        "B. 误伤正常手动玩家的起步体验，而工作室仍可通过玩家间交易套利",
+        "C. 立即让金币购买力翻倍",
+        "D. 导致玩家无法登录交易行"
+      ],
+      "answer": "B",
+      "explanation": "无差别的固定提价对低收入手动玩家伤害最大，治理通胀需结合交易税、高阶绑定回收口与反作弊风控。"
+    },
+    {
+      "item_id": "W14",
+      "topic": "关卡与节奏",
+      "category": "boundary",
+      "difficulty": 2,
+      "wrong_count": 3,
+      "days_since_wrong": 10,
+      "is_self_error": false,
+      "stem": "在 Roguelike 关卡随机生成中，如果完全不做「连通性与保底资源约束」而纯随机拼接房间，最可能出现的致命边界缺陷是？",
+      "options": [
+        "A. 玩家通关速度过快",
+        "B. 生成死路（Soft-lock）或连续空房导致无解局面",
+        "C. 美术贴图分辨率自动降低",
+        "D. 音乐播放节奏变快"
+      ],
+      "answer": "B",
+      "explanation": "纯随机并不等于好玩；工程上必须通过关键路径先生成（Critical Path）与可达性校验保证每局至少存在可通关解。"
+    },
+    {
+      "item_id": "W15",
+      "topic": "关卡与节奏",
+      "category": "boundary",
+      "difficulty": 2,
+      "wrong_count": 2,
+      "days_since_wrong": 6,
+      "is_self_error": false,
+      "stem": "在「3 连击解锁下一关」的错题闯关机制中，当学习者当前仅剩 2 道未掌握错题时，最合理的边界处理策略是？",
+      "options": [
+        "A. 直接报错 500 禁止进入闯关",
+        "B. 强制要求 3 连击导致永远无法通关（死锁）",
+        "C. 自动降级为「迷你冲刺关」，将解锁门槛调整为 min(3, 剩余题数) 并显式提示",
+        "D. 随机编造 1 道无关题目凑数并记为已掌握"
+      ],
+      "answer": "C",
+      "explanation": "边界题量不足 3 道时，动态将本关解锁门槛收敛为剩余题数并显式标记 mini_stage，既保留全对检验又彻底避免死锁。"
+    },
+    {
+      "item_id": "W16",
+      "topic": "UI与交互",
+      "category": "boundary",
+      "difficulty": 2,
+      "wrong_count": 4,
+      "days_since_wrong": 15,
+      "is_self_error": false,
+      "stem": "前端 PWA 应用在更新代码并重新 `npm run build` 后，用户浏览器仍加载到旧页面，最常见的边界原因是？",
+      "options": [
+        "A. CPU 频率不足",
+        "B. Service Worker 仍命中旧版 CACHE_NAME 缓存未触发更新",
+        "C. SQLite 数据库文件被锁",
+        "D. TypeScript 类型检查被关闭"
+      ],
+      "answer": "B",
+      "explanation": "若未递增 Service Worker 的 CACHE 版本号或未处理旧缓存清理，浏览器会继续返回缓存中的旧静态资源。"
+    },
+    {
+      "item_id": "W17",
+      "topic": "工程与数据",
+      "category": "boundary",
+      "difficulty": 3,
+      "wrong_count": 5,
+      "days_since_wrong": 18,
+      "is_self_error": true,
+      "stem": "在 Windows 环境下用 Python `unittest` 测试 SQLite 临时数据库时，若只用 `with sqlite3.connect(...) as conn:` 而不显式调用 `conn.close()`，容易触发什么问题？",
+      "options": [
+        "A. SQL 语法自动失效",
+        "B. 上下文管理器只提交/回滚事务而不关闭连接，导致文件句柄泄露与 `WinError 32` 删文件失败",
+        "C. 数据库自动转为只读模式",
+        "D. 主键约束失效"
+      ],
+      "answer": "B",
+      "explanation": "Python 的 sqlite3.Connection.__exit__ 仅负责 commit/rollback，不会关闭底层文件句柄；需用 contextmanager 在 finally 中显式 close()。"
+    },
+    {
+      "item_id": "W18",
+      "topic": "工程与数据",
+      "category": "boundary",
+      "difficulty": 2,
+      "wrong_count": 3,
+      "days_since_wrong": 7,
+      "is_self_error": false,
+      "stem": "在多端离线同步场景下，若客户端因超时对同一笔通关结算请求重发了 3 次，服务端缺少幂等控制会导致？",
+      "options": [
+        "A. 自动合并为 1 次记录",
+        "B. 通关次数、积分或掌握统计被重复累加 3 倍，造成数据对账不一致",
+        "C. 客户端自动清空本地缓存",
+        "D. 响应延迟自动降低"
+      ],
+      "answer": "B",
+      "explanation": "缺少 client_id 幂等校验时，网络重试会把同一动作重复落库，破坏账本与状态一致性。"
+    },
+    {
+      "item_id": "W19",
+      "topic": "算法与学习科学",
+      "category": "boundary",
+      "difficulty": 3,
+      "wrong_count": 4,
+      "days_since_wrong": 20,
+      "is_self_error": false,
+      "stem": "评估学习者掌握度预测模型（如 BKT）在历史事件流上的 AUC 时，为什么不能对全部事件做随机 80/20 切分？",
+      "options": [
+        "A. 随机切分计算速度太慢",
+        "B. 随机切分会把未来的答题记录泄露进训练集去预测过去，高估模型泛化能力",
+        "C. AUC 不支持随机切分",
+        "D. 历史事件流不能用于训练"
+      ],
+      "answer": "B",
+      "explanation": "学习轨迹具有严格时序依赖，必须按时间顺序留出后 20% 事件作为测试集，防止未来信息泄露。"
+    },
+    {
+      "item_id": "W20",
+      "topic": "算法与学习科学",
+      "category": "boundary",
+      "difficulty": 2,
+      "wrong_count": 2,
+      "days_since_wrong": 4,
+      "is_self_error": false,
+      "stem": "在间隔复习（FSRS）中，如果将目标保持率（Desired Retention）强行从 0.90 提高到 0.99，会出现什么边界代价？",
+      "options": [
+        "A. 复习总量几乎不变",
+        "B. 每日复习卡片量呈指数级暴涨，学习者很快因负荷过重而弃用",
+        "C. 遗忘曲线彻底消失",
+        "D. 错题会自动减少"
+      ],
+      "answer": "B",
+      "explanation": "追求接近 100% 的极高保持率意味着极短复习间隔，边际收益极低而复习负担急剧上升。"
+    },
+    {
+      "item_id": "W21",
+      "topic": "核心循环",
+      "category": "trap",
+      "difficulty": 3,
+      "wrong_count": 6,
+      "days_since_wrong": 28,
+      "is_self_error": true,
+      "stem": "【陷阱】某团队发现加入「每日签到送大额金币」后次日留存提升，于是继续把奖励翻倍，却发现核心玩法参与率反而下降。最合理的归因是？",
+      "options": [
+        "A. 奖励还不够大，应再翻倍",
+        "B. 过度外在激励替代了内在玩法动机（过度辩护效应），玩家变成「领完就走」的打卡用户",
+        "C. 签到按钮颜色不够鲜艳",
+        "D. 留存与核心玩法参与率永远成反比"
+      ],
+      "answer": "B",
+      "explanation": "外在奖励过度膨胀会扭曲用户行为目标，短期拉高登录率却稀释核心循环的真实粘性，甚至破坏经济平衡。"
+    },
+    {
+      "item_id": "W22",
+      "topic": "数值与经济",
+      "category": "trap",
+      "difficulty": 3,
+      "wrong_count": 5,
+      "days_since_wrong": 22,
+      "is_self_error": false,
+      "stem": "【陷阱】「把所有技能的冷却时间都缩短一半，就能让游戏节奏变得更爽、更好玩。」这句话忽略了什么关键制约？",
+      "options": [
+        "A. 技能图标会变模糊",
+        "B. 缩短冷却会压缩决策窗口与资源权衡，可能导致无脑滚键盘、视觉过载与职业同质化",
+        "C. 服务器无法处理低于 5 秒的冷却计时",
+        "D. 玩家不喜欢释放技能"
+      ],
+      "answer": "B",
+      "explanation": "冷却时间不仅是数值限制，更是节奏停顿、博弈窗口与技能差异化的重要锚点，盲目减半会摧毁策略深度。"
+    },
+    {
+      "item_id": "W23",
+      "topic": "数值与经济",
+      "category": "trap",
+      "difficulty": 2,
+      "wrong_count": 4,
+      "days_since_wrong": 13,
+      "is_self_error": false,
+      "stem": "【陷阱】某单机游戏装备强化成功率标称 50%，玩家连续失败 4 次后认为「下一次必定成功」，这属于哪种认知偏差？",
+      "options": [
+        "A. 幸存者偏差",
+        "B. 赌徒谬误（独立事件中误以为历史失败会提高下一次成功概率）",
+        "C. 锚定效应",
+        "D. 确认偏误"
+      ],
+      "answer": "B",
+      "explanation": "独立随机试验本身无记忆性；因此许多游戏会引入伪随机分布（PRD）或保底机制来顺应玩家直觉、减少极端非酋体验。"
+    },
+    {
+      "item_id": "W24",
+      "topic": "关卡与节奏",
+      "category": "trap",
+      "difficulty": 3,
+      "wrong_count": 5,
+      "days_since_wrong": 17,
+      "is_self_error": false,
+      "stem": "【陷阱】「只要把敌人血量乘以 3、攻击力乘以 2，就能低成本做出高质量的『困难模式』。」这种做法最常见的体验陷阱是？",
+      "options": [
+        "A. 敌人模型会变大",
+        "B. 沦为单纯的「刮痧/数值海绵」，拉长单场耗时却未增加机制博弈与策略乐趣",
+        "C. 困难模式无法存档",
+        "D. 玩家必然更喜欢高血量敌人"
+      ],
+      "answer": "B",
+      "explanation": "高质量的高难度应通过新招式、组合配合、资源紧缩或地形机制变化提升决策质量，而非单纯堆砌血量。"
+    },
+    {
+      "item_id": "W25",
+      "topic": "UI与交互",
+      "category": "trap",
+      "difficulty": 2,
+      "wrong_count": 3,
+      "days_since_wrong": 9,
+      "is_self_error": false,
+      "stem": "【陷阱】「连击音效越响亮、屏幕震动越剧烈，答题闯关的爽感就越强。」下列哪项最准确指出了该观点的误区？",
+      "options": [
+        "A. 音效完全不影响体验",
+        "B. 过度刺激会造成听觉疲劳、分散审题注意力，且未区分答对激励与答错冷静反馈",
+        "C. 浏览器不支持 Web Audio API",
+        "D. 屏幕震动只适用于 3D 游戏"
+      ],
+      "answer": "B",
+      "explanation": "学习类产品的动效与音效必须克制分层：连击轻盈递增、答错冷静提示，并支持一键静音与减弱动效。"
+    },
+    {
+      "item_id": "W26",
+      "topic": "工程与数据",
+      "category": "trap",
+      "difficulty": 3,
+      "wrong_count": 6,
+      "days_since_wrong": 27,
+      "is_self_error": false,
+      "stem": "【陷阱】在对照实验中，研究者在调整完模型 Prompt 后，发现某条测试集样本依然失败，于是直接修改了测试集的参考答案使指标达标。这种做法的问题是？",
+      "options": [
+        "A. 属于正常的数据清洗",
+        "B. 构成测试集泄露与指标操纵，使最终对照结果失去客观有效性",
+        "C. 只要重新跑一遍种子就没问题",
+        "D. 可以提高模型泛化能力"
+      ],
+      "answer": "B",
+      "explanation": "评测标准与测试集必须在正式评测前冻结；调参只能使用 dev 集，测试集失败案例应如实保留并做归因分析。"
+    },
+    {
+      "item_id": "W27",
+      "topic": "工程与数据",
+      "category": "trap",
+      "difficulty": 2,
+      "wrong_count": 4,
+      "days_since_wrong": 14,
+      "is_self_error": false,
+      "stem": "【陷阱】性能压测时仅运行 1 次接口测速并报告平均值 12ms，声称「系统稳定低于 20ms」。这种汇报方式遗漏了什么关键信息？",
+      "options": [
+        "A. 没有画 3D 饼图",
+        "B. 缺少多次重复测量（≥5 次）及 P95 尾延迟，单次测量无法暴露冷启动或偶发抖动",
+        "C. 没有把毫秒换算成微秒",
+        "D. 平均值一定大于 P95"
+      ],
+      "answer": "B",
+      "explanation": "性能类实验要求多次重复并同时报告中位数（P50）与高分位尾延迟（P95），才能真实反映用户体验底线。"
+    },
+    {
+      "item_id": "W28",
+      "topic": "算法与学习科学",
+      "category": "trap",
+      "difficulty": 3,
+      "wrong_count": 5,
+      "days_since_wrong": 24,
+      "is_self_error": false,
+      "stem": "【陷阱】错题本中「只要学生把一道四选一错题再答对 1 次，就立刻移出错题本」。这种策略最大的统计学隐患是？",
+      "options": [
+        "A. 数据库写入速度太慢",
+        "B. 四选一盲猜仍有 25% 概率蒙对，单次答对即消题会放过大量未真掌握的「假掌握」错题",
+        "C. 错题本容量会无限增长",
+        "D. 学生答对一次说明 100% 永久掌握"
+      ],
+      "answer": "B",
+      "explanation": "单次蒙对率高达 25%（半会半不会时更高）；引入 3 连击门槛可将连续盲猜过关概率压低至 0.25^3 ≈ 1.56%，显著拦截假掌握。"
+    },
+    {
+      "item_id": "W29",
+      "topic": "算法与学习科学",
+      "category": "trap",
+      "difficulty": 2,
+      "wrong_count": 3,
+      "days_since_wrong": 11,
+      "is_self_error": false,
+      "stem": "【陷阱】「混合检索中只要把 BM25、向量和 GraphRAG 三路结果拼在一起，指标就一定比单路高。」为什么该判断不严谨？",
+      "options": [
+        "A. 三路检索无法同时运行",
+        "B. 若某一路噪声大或融合权重/RRF 参数失调，反而可能把无关文档顶到 Top-3 拉低命中率",
+        "C. BM25 只能用于英文",
+        "D. GraphRAG 不需要知识图谱"
+      ],
+      "answer": "B",
+      "explanation": "多路融合并非无条件增益，必须通过消融实验逐路验证贡献并定位噪声来源。"
+    },
+    {
+      "item_id": "W30",
+      "topic": "工程与数据",
+      "category": "trap",
+      "difficulty": 2,
+      "wrong_count": 3,
+      "days_since_wrong": 8,
+      "is_self_error": false,
+      "stem": "【陷阱】在前端用 `Math.random()` 生成前端离线提交的 `client_id`，并在每次网络重试时重新生成一个新的 `client_id`，会导致什么后果？",
+      "options": [
+        "A. 提高接口安全性",
+        "B. 服务端无法识别这是同一笔请求的重试，幂等保护彻底失效",
+        "C. 离线队列会自动跳过发送",
+        "D. 浏览器会拒绝发起 fetch 请求"
+      ],
+      "answer": "B",
+      "explanation": "client_id 必须在用户触发动作入队时生成一次并持久化，重试时原样携带，服务端才能可靠去重。"
+    }
+  ]
+}
