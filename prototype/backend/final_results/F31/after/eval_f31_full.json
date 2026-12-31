@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:35:01.311849+00:00",
+  "generated_at": "2026-12-31T08:12:19.287545+00:00",
   "bank_id": "f31_game_cs_wrong_bank_v1",
   "bank_size": 30,
   "modes": {
@@ -371,14 +371,14 @@
   "api_benchmark": {
     "latency_runs": 5,
     "from_wrongs_latencies_ms": [
-      5.206,
-      4.811,
-      4.818,
-      4.804,
-      4.732
+      8.208,
+      5.842,
+      5.667,
+      5.529,
+      5.141
     ],
-    "p50_ms": 4.811,
-    "p95_ms": 5.128,
+    "p50_ms": 5.667,
+    "p95_ms": 7.735,
     "replay_count": 50,
     "duplicate_blocked_rate": 1.0,
     "db_reconciliation_rate": 1.0
